@@ -1,0 +1,8 @@
+rochester_id,disc_datestr,type_raw,host,ra_deg,dec_deg,note
+2018lra,2018/12/29.346,Ia,LEDA 499631,92.35486499999999,-47.546833,"no redshift in Rochester, BTS, TNS, or NED"
+2019lzt,2019/07/28.525,Ia z=0.193,,315.305265,13.494194,"no redshift in Rochester, BTS, TNS, or NED"
+2019lzc,2019/07/28.431,Ia z=0.207,,313.22805,2.52878,"no redshift in Rochester, BTS, TNS, or NED"
+2019lvw,2019/07/29.142,Ia z=0.270,,313.64639999999997,7.566747,"no redshift in Rochester, BTS, TNS, or NED"
+2019cxt,2019/04/08.271,Ia-02cx,,196.152945,-16.456224,"no redshift in Rochester, BTS, TNS, or NED"
+2020ntu,2020/06/29.976,Ia,,353.32437,-67.713448,"no redshift in Rochester, BTS, TNS, or NED"
+2020af,,Ia,,234.731167,4.578069,"no redshift in Rochester, BTS, TNS, or NED"

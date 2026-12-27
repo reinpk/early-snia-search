@@ -1,0 +1,218 @@
+{
+  "name": "SN 2023hym",
+  "sector": 65,
+  "type": "SN Iax[02cx-like]",
+  "alias": "DLT23k",
+  "host": "ESO 271-G22",
+  "z": 0.010064,
+  "reference": "fallback earliest quiet cadences before discovery-2d (requested baseline window empty or outside sector); n=1293; actual [60068.246, 60071.237]",
+  "flux_scale": 1.0,
+  "baseline_cadences": 1293,
+  "baseline_mjd": [
+    60068.24614010017,
+    60071.23690818124
+  ],
+  "cadence_days": 0.002314834389835596,
+  "autocorr_lag_1e_cadences": 1,
+  "autocorr_lag_1e_hours": 0.055556025356054306,
+  "integral_correlation_cadences": 0.6247707238284349,
+  "integral_correlation_hours": 0.03470977817473293,
+  "acf": {
+    "1": 0.020559108730333717,
+    "2": 0.07749471930698547,
+    "5": -0.06846675215844926,
+    "10": 0.004865985377885162,
+    "20": -0.01741267402801251,
+    "50": 0.021132295640202668,
+    "100": 0.016181932746535063
+  },
+  "allan": [
+    {
+      "tau_days": 0.08333333333333333,
+      "allan": 0.6677236153323599,
+      "n_bins": 36,
+      "bin_scatter_mad": 0.749797442191303
+    },
+    {
+      "tau_days": 0.25,
+      "allan": 0.5819194653751704,
+      "n_bins": 12,
+      "bin_scatter_mad": 0.5657757630812832
+    },
+    {
+      "tau_days": 0.5,
+      "allan": 0.5206326439240689,
+      "n_bins": 6,
+      "bin_scatter_mad": 0.2928663055199392
+    },
+    {
+      "tau_days": 1.0,
+      "allan": 0.35009716106803834,
+      "n_bins": 3,
+      "bin_scatter_mad": 0.2757123774455648
+    }
+  ],
+  "block_days": 0.25,
+  "bootstrap_baseline": {
+    "2": {
+      "n": 800,
+      "sigma_median": 0.6991798719243452,
+      "sigma_p16": 0.5719569958703642,
+      "sigma_p84": 0.8409354435905507,
+      "offset_median": 0.1033716355721359,
+      "offset_p16": -0.049556073580567704,
+      "offset_p84": 0.22284831054321952
+    },
+    "6": {
+      "n": 800,
+      "sigma_median": 0.5060733861925084,
+      "sigma_p16": 0.3455163338276518,
+      "sigma_p84": 0.6864835937583875,
+      "offset_median": 0.07621049684423864,
+      "offset_p16": -0.10585425010882679,
+      "offset_p84": 0.2577725468968018
+    },
+    "12": {
+      "n": 800,
+      "sigma_median": 0.3460401052155947,
+      "sigma_p16": 0.18896419316325164,
+      "sigma_p84": 0.5195252205079671,
+      "offset_median": 0.08435831433612506,
+      "offset_p16": -0.06899419024536085,
+      "offset_p84": 0.27009977101211197
+    },
+    "24": {
+      "n": 800,
+      "sigma_median": 0.22743594863749816,
+      "sigma_p16": 0.10640920934421523,
+      "sigma_p84": 0.3937274694426218,
+      "offset_median": 0.10686583212925593,
+      "offset_p16": -0.050245888597664365,
+      "offset_p84": 0.27055974667796057
+    }
+  },
+  "sliding_baseline": {
+    "2": {
+      "n_sliding": 71,
+      "offset": 0.018159899123958156,
+      "sigma_mad": 0.7111809821264365,
+      "sigma_rms": 0.6880369540982717
+    },
+    "6": {
+      "n_sliding": 69,
+      "offset": 0.013935421359325961,
+      "sigma_mad": 0.536683047195398,
+      "sigma_rms": 0.49978575438385414
+    },
+    "12": {
+      "n_sliding": 66,
+      "offset": 0.005340354398343294,
+      "sigma_mad": 0.4053999473551826,
+      "sigma_rms": 0.38118883482880866
+    },
+    "24": {
+      "n_sliding": 60,
+      "offset": 0.042373606149534365,
+      "sigma_mad": 0.26421183959772493,
+      "sigma_rms": 0.20789609524024608
+    }
+  },
+  "adopted_baseline": {
+    "2": {
+      "offset": 0.15060393732781385,
+      "sigma_pipeline": 0.7390687794867996,
+      "sigma_bootstrap": 0.6991798719243452,
+      "sigma_sliding": 0.7111809821264365,
+      "sigma_adopted": 0.7390687794867996,
+      "base_n_pipeline": 36
+    },
+    "6": {
+      "offset": 0.09348198844644243,
+      "sigma_pipeline": 0.6402981890850332,
+      "sigma_bootstrap": 0.5060733861925084,
+      "sigma_sliding": 0.536683047195398,
+      "sigma_adopted": 0.6402981890850332,
+      "base_n_pipeline": 12
+    },
+    "12": {
+      "offset": 0.06741435769088337,
+      "sigma_pipeline": 0.28301032200244175,
+      "sigma_bootstrap": 0.3460401052155947,
+      "sigma_sliding": 0.4053999473551826,
+      "sigma_adopted": 0.4053999473551826,
+      "base_n_pipeline": 6
+    },
+    "24": {
+      "offset": 0.0580050852248202,
+      "sigma_pipeline": 0.07244370194880695,
+      "sigma_bootstrap": 0.22743594863749816,
+      "sigma_sliding": 0.26421183959772493,
+      "sigma_adopted": 0.26421183959772493,
+      "base_n_pipeline": 4
+    }
+  },
+  "fit": {
+    "A": 0.9161723091971637,
+    "t_fl": 60071.31810940641,
+    "alpha": 1.5000000008347267,
+    "t_fl_boot_median": 60071.28860326139,
+    "t_fl_boot_p16": 60070.91060420292,
+    "t_fl_boot_p84": 60071.47004403058,
+    "alpha_boot_median": 1.5000013079660062,
+    "alpha_boot_p16": 1.5000000001576408,
+    "alpha_boot_p84": 1.800069595570213,
+    "n_boot": 1000,
+    "fixed_alpha": {
+      "1.5": {
+        "A": 0.9162605495987535,
+        "t_fl": 60071.31832089811,
+        "alpha": 1.5
+      },
+      "2.0": {
+        "A": 0.3358718983046987,
+        "t_fl": 60070.611935141336,
+        "alpha": 2.0
+      },
+      "2.5": {
+        "A": 0.10602784469427858,
+        "t_fl": 60069.83118170488,
+        "alpha": 2.5
+      }
+    },
+    "pipeline_t_fl": 60071.37456353954
+  },
+  "distance": {
+    "redshift_dist_mod": 33.1893,
+    "redshift_dist_mpc": 43.437,
+    "nedd_median_mod": 32.84,
+    "nedd_mean_mod": 32.87,
+    "nedd_std_mod": 0.19,
+    "nedd_min_mod": 32.57,
+    "nedd_max_mod": 33.14,
+    "nedd_n": 13,
+    "nedd_median_mpc": 36.9,
+    "peculiar_velocity_kms": 300.0,
+    "peculiar_velocity_modulus_sigma": 0.21591570832513174,
+    "cz_kms": 3017.111297312
+  },
+  "color_VT": {
+    "value": 0.0,
+    "sigma": 0.25
+  },
+  "dipole_candidate": {
+    "row": 22,
+    "col": 26,
+    "dx": 5.296920462719182,
+    "dy": 1.473411395408391,
+    "sep_px": 5.4980276034676745,
+    "value": -9.633180102564957
+  },
+  "literature": {
+    "arxiv_all_2023hym": "no arXiv record returned for all:2023hym or all:DLT23k",
+    "tns": "TNS classifies SN 2023hym as SN Iax[02cx-like], redshift 0.01, host ESO271-022, related AstroNote 2023-118",
+    "astronote_2023_118": "ePESSTO+ classification note, bibcode 2023TNSAN.118....1H; classification only, no TESS light curve",
+    "fausnaugh2023": "not in the Fausnaugh et al. 2023 sample table",
+    "mit_tesstransients": "listed on MIT TessTransients sector 65 supernova page as a public TESS light curve",
+    "iax_tess_paper": "Magee et al., arXiv:2506.02118, SN 2024bfu, SN 2025qe, and the early light curves of type Iax supernovae; text search found no mention of 2023hym or DLT23k"
+  }
+}

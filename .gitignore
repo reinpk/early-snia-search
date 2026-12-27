@@ -1,0 +1,27 @@
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Large astronomical data & archive caches
+*.fits
+*.fits.gz
+*.fit
+*.fz
+*.tar
+*.tar.gz
+*.zip
+cutouts/
+data/cutouts/
+data/hsc_cache/
+data/mast_cache/
+data/raw/
+debug/
+
+# Logs & scratch
+*.log
+.DS_Store
+pdf_build/

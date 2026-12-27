@@ -1,0 +1,22 @@
+rank_by_m_v_at_M13,iau_name,sn_type,disc_date_utc,dist_mpc,m_v_at_M13,distance_uncertain,sectors,early_window_sectors,wide_only_sectors,mast_ffi_available,sector_end_minus_disc_days,in_tess_lit,lit_ref
+1,SN 2021adwh,SN Ia,2021-11-03 12:30:14,28.32,19.322,True,S45/cam3/ccd3,,S45,True,28.6,no,not in Fausnaugh et al. 2023 VizieR sample and not on MIT TessTransients sector pages 1-92
+2,SN 2023bee,SN Ia,2023-02-01 18:00:00,28.834,19.343,False,S61/cam1/ccd2,S61,,True,11.0,yes,"Wang et al. 2023, arXiv:2305.03779; MIT TessTransients sector 61"
+3,SN 2022fw,SN Ia,2022-01-09 11:45:36,28.782,19.391,False,S46/cam4/ccd2,,S46,True,-10.3,yes,"Fausnaugh et al. 2023, ApJ 956, 108 (VizieR J/ApJ/956/108); MIT TessTransients sector 46"
+4,SN 2022abwi,SN Ia,2022-11-27 05:48:28,24.48,19.718,False,S59/cam3/ccd2,,S59,True,25.9,yes,MIT TessTransients sector 59 supernova page (public TESS light curve; not in Fausnaugh et al. 2023 table)
+5,SN 2022eyw,SN Ia-02cx,2022-03-22 11:05:16,37.636,19.913,False,S48/cam3/ccd2;S49/cam3/ccd1,S49,S48,True,-25.0;3.4,yes,"Fausnaugh et al. 2023, ApJ 956, 108 (VizieR J/ApJ/956/108); MIT TessTransients sector 49"
+6,SN 2026ayz,SN Ia-91T,2026-01-21 14:02:24,38.813,20.156,False,S99/cam2/ccd2,S99,,True,11.7,uncertain,no TESS paper found by search; MIT TessTransients pages only cover sectors 1-92
+7,SN 2024igg,SN Ia-SC,2024-05-07 07:17:45,46.857,20.389,False,S77/cam2/ccd3,,S77,True,-14.3,yes,MIT TessTransients sector 77 supernova page (public TESS light curve)
+8,SN 2025wmj,SN Ia-91bg,2025-08-29 04:46:33,45.93,20.397,False,S95/cam2/ccd1,,S95,True,-15.6,uncertain,no TESS paper found by search; MIT TessTransients pages only cover sectors 1-92
+9,SN 2023hym,SN Ia-02cx,2023-05-11 06:37:26,43.437,20.523,False,S65/cam1/ccd1,S65,,True,20.8,yes,MIT TessTransients sector 65 supernova page (public TESS light curve)
+10,SN 2025yii,SN Ia,2025-09-23 07:42:14,48.926,20.632,False,S97/cam4/ccd4,S97,,True,46.5,uncertain,no TESS paper found by search; MIT TessTransients pages only cover sectors 1-92
+11,SN 2023bsr,SN Ia-02cx,2023-02-15 14:24:00,43.158,20.662,False,S61/cam3/ccd4;S62/cam3/ccd3,S61;S62,,True,-2.9;23.1,yes,MIT TessTransients sector 62 supernova page (public TESS light curve)
+12,SN 2023txv,SN Ia,2023-10-02 16:40:48,50.434,20.719,False,S69/cam4/ccd3,,S69,True,-12.1,yes,MIT TessTransients sector 69 supernova page (public TESS light curve)
+13,SN 2021soe,SN Ia,2021-07-08 07:53:45,51.869,20.796,False,S40/cam1/ccd1,S40,,True,15.0,yes,"Fausnaugh et al. 2023, ApJ 956, 108 (VizieR J/ApJ/956/108); MIT TessTransients sector 40"
+14,SN 2021dov,SN Ia,2021-02-22 06:36:00,55.347,20.81,False,S34/cam1/ccd3,,S34,True,-13.7,no,not in Fausnaugh et al. 2023 VizieR sample and not on MIT TessTransients sector pages 1-92
+15,SN 2021udg,SN Ia,2021-07-25 18:33:07,51.869,20.916,False,S40/cam1/ccd1;S41/cam1/ccd2,S40,S41,True,-2.4;25.3,yes,"Fausnaugh et al. 2023, ApJ 956, 108 (VizieR J/ApJ/956/108); MIT TessTransients sector 41"
+16,SN 2025siq,SN Ia,2025-07-26 00:12:57,63.298,21.098,False,S94/cam2/ccd3,S94,,True,-6.7,uncertain,no TESS paper found by search; MIT TessTransients pages only cover sectors 1-92
+17,SN 2026gvk,SN Ia,2026-03-21 07:30:43,60.606,21.1,False,S100/cam1/ccd2;S101/cam1/ccd4,S101,S100,True,-20.4;6.0,uncertain,no TESS paper found by search; MIT TessTransients pages only cover sectors 1-92
+18,SN 2026amms,SN Ia,2026-12-07 01:26:24,62.4,21.264,False,S111/cam4/ccd3,S111,,True,15.3,uncertain,no TESS paper found by search; MIT TessTransients pages only cover sectors 1-92
+19,SN 2026afco,SN Ia,2026-10-10 17:08:09,60.168,21.345,False,S109/cam1/ccd3,S109,,True,21.1,uncertain,no TESS paper found by search; MIT TessTransients pages only cover sectors 1-92
+20,SN 2025akv,SN Ia,2025-01-30 04:12:00,46.339,22.032,True,S88/cam2/ccd1,S88,,True,12.2,yes,MIT TessTransients sector 88 supernova page (public TESS light curve)
+21,SN 2023qa,SN Ia,2023-01-12 06:15:50,54.527,25.011,False,S59/cam1/ccd2,,S59,True,-20.1,no,not in Fausnaugh et al. 2023 VizieR sample and not on MIT TessTransients sector pages 1-92

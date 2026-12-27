@@ -1,0 +1,11 @@
+rank_by_m_v_at_M13,iau_name,sn_type,disc_date_utc,dist_mpc,m_v_at_M13,distance_uncertain,sectors,early_window_sectors,wide_only_sectors,mast_ffi_available,sector_end_minus_disc_days,in_tess_lit,lit_ref
+1,SN 2021adwh,SN Ia,2021-11-03 12:30:14,28.32,19.322,True,S45/cam3/ccd3,,S45,True,28.6,no,not in Fausnaugh et al. 2023 VizieR sample and not on MIT TessTransients sector pages 1-92
+2,SN 2026ayz,SN Ia-91T,2026-01-21 14:02:24,38.813,20.156,False,S99/cam2/ccd2,S99,,True,11.7,uncertain,no TESS paper found by search; MIT TessTransients pages only cover sectors 1-92
+3,SN 2025wmj,SN Ia-91bg,2025-08-29 04:46:33,45.93,20.397,False,S95/cam2/ccd1,,S95,True,-15.6,uncertain,no TESS paper found by search; MIT TessTransients pages only cover sectors 1-92
+4,SN 2025yii,SN Ia,2025-09-23 07:42:14,48.926,20.632,False,S97/cam4/ccd4,S97,,True,46.5,uncertain,no TESS paper found by search; MIT TessTransients pages only cover sectors 1-92
+5,SN 2021dov,SN Ia,2021-02-22 06:36:00,55.347,20.81,False,S34/cam1/ccd3,,S34,True,-13.7,no,not in Fausnaugh et al. 2023 VizieR sample and not on MIT TessTransients sector pages 1-92
+6,SN 2025siq,SN Ia,2025-07-26 00:12:57,63.298,21.098,False,S94/cam2/ccd3,S94,,True,-6.7,uncertain,no TESS paper found by search; MIT TessTransients pages only cover sectors 1-92
+7,SN 2026gvk,SN Ia,2026-03-21 07:30:43,60.606,21.1,False,S100/cam1/ccd2;S101/cam1/ccd4,S101,S100,True,-20.4;6.0,uncertain,no TESS paper found by search; MIT TessTransients pages only cover sectors 1-92
+8,SN 2026amms,SN Ia,2026-12-07 01:26:24,62.4,21.264,False,S111/cam4/ccd3,S111,,True,15.3,uncertain,no TESS paper found by search; MIT TessTransients pages only cover sectors 1-92
+9,SN 2026afco,SN Ia,2026-10-10 17:08:09,60.168,21.345,False,S109/cam1/ccd3,S109,,True,21.1,uncertain,no TESS paper found by search; MIT TessTransients pages only cover sectors 1-92
+10,SN 2023qa,SN Ia,2023-01-12 06:15:50,54.527,25.011,False,S59/cam1/ccd2,,S59,True,-20.1,no,not in Fausnaugh et al. 2023 VizieR sample and not on MIT TessTransients sector pages 1-92
