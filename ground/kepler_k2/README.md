@@ -106,4 +106,35 @@ SN 2017iws, SN 2018ha, and SN 2018nt show no SN detection.
 - `lc/`: light curves. `plots/`: light-curve plots.
 - Scripts: `scripts/08_fetch_tpf.py`, `scripts/09_pixel_check.py`, `scripts/10_extract_lc.py`, `scripts/11_detrend_metrics.py`, `scripts/12_early_window.py`, `scripts/13_summary.py`.
 
-Nothing was pushed to GitHub.
+
+## B-band maximum chart of the seven K2 rises
+
+`plot_k2_seven_rises_bmax.py` plots the 6-hour 3x3 K2 curves of the seven Type Ia supernovae with a covered rise.
+
+- `k2_seven_rises_bmax.png`: full chart, rest-frame -29.5 to +15 d from B-band maximum.
+- `k2_seven_rises_bmax_zoom_m20_m13.png`: early-rise zoom, rest-frame -20 to -13 d.
+- `k2_seven_rises_bmax_summary.csv`: t_Bmax, source, earliest detection, and peak M_V.
+- `k2_seven_rises_bmax_points.csv`: plotted 6-hour bins.
+
+The x-axis is rest-frame days from B-band maximum. The y-axis is M_V, with Kp treated as approximate V.
+Solid lines and circles are the published K2 curves (SN 2018oh, SN 2018agk). Dashed lines and squares are the newly extracted curves.
+Downward triangles are 5-sigma upper limits for 6-hour bins before the rise.
+A detection is a 6-hour bin at or after the rise start with flux >= 3 sigma.
+K2 roll-dropout bins are omitted. A dropout is a local dip below 75% of the neighboring detections.
+
+B-band maximum:
+
+| SN | t_Bmax (MJD) | Source |
+|---|---|---|
+| SN 2018oh | 58162.7 | Li et al. 2019; Shappee et al. 2019 |
+| SN 2018agk | 58204.178 | Wang et al. 2021, SALT2 |
+| KSN2015a | 57190.49 | K2 peak + offset 0.0 d |
+| SN 2017hbf | 58030.39 | K2 peak + offset 0.0 d |
+| SN 2018alh | 58209.95 | K2 peak + offset 0.0 d |
+| SN 2017flo | 57956.86 | K2 peak + offset 0.0 d |
+| SN 2017jc | 57768.11 | K2 peak + offset 0.0 d |
+
+For the five newly extracted curves, no published B-band maximum was found.
+The K2 peak is the centroid of the bins within 1% of the smoothed 3x3 6-hour peak.
+On the two published supernovae, t_Bmax - t_K2peak is -0.06 d (SN 2018oh) and +0.02 d (SN 2018agk).
+The adopted Kp-to-B offset is therefore 0.0 d.
