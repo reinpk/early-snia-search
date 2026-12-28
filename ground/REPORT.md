@@ -1,10 +1,10 @@
-# INTERMEDIATE RESULT — Early ground-based Type Ia search, 2013/14-2026
+# FINAL RESULT — Early ground-based Type Ia search, 2013/14-2026
 
-Snapshot time: 2026-12-28 05:00 MT.
+Report date: 2026-12-28 (MT).
 
-This section is an intermediate readout. It uses the reductions that were on disk at 05:00 MT on 2026-12-28.
+This section is the final result. The pipeline has attempted every full-archive candidate. The full 2013/14-2026 ground archive is completely reduced.
 
-## Coverage at this snapshot
+## Coverage
 
 The extended candidate list has 406 full-archive candidates. There are 343 DECam candidates and 63 Subaru HSC candidates.
 
@@ -21,7 +21,7 @@ Not every candidate has usable photometry.
 - Usable DECam photometry: 240 targets.
 - Usable HSC full-archive photometry: 50 targets.
 
-The pipeline has attempted every candidate. Some targets still have no usable measurement.
+The pipeline has attempted every candidate. Some targets have no usable measurement because the public frames do not cover the source or do not support photometry.
 
 ## Strict early detections
 
@@ -37,7 +37,7 @@ The full-archive DECam reduction flags 3 additional strict early detections. All
 | SN 2022tvz | 101.58 | i | 2 h stack | 59825.126 | +1.34 | -6.73 | 9.57 | 22.104 | -12.977 | cross-survey color term |
 | SN 2021kvm | 100.99 | i | single | 59327.277 | +0.26 | -7.18 | 6.91 | 22.671 | -12.769 | cross-survey color term |
 
-These 3 rows pass the pipeline cuts. This readout does not finish a literature check of novelty. SN 2013bz has a published photometric study (Tiwari et al. 2023). The age of SN 2013bz depends on a proxy first-light time.
+These 3 rows pass the pipeline cuts. The literature check of novelty is not yet finished. SN 2013bz has a published photometric study (Tiwari et al. 2023). The age of SN 2013bz depends on a proxy first-light time.
 
 If the 2 earlier ZTF strict detections are counted with these 3 DECam rows, the pipeline strict count is 5. The new DECam rows are not yet confirmed as unknown.
 
@@ -75,7 +75,11 @@ Six DECam limits are in narrow or medium bands and have no M_V. Four DECam detec
 
 `results/master_photometry_summary.csv` now has 453 rows. It keeps the earlier 47 rows. It adds 343 DECam full-archive rows and 63 HSC full-archive rows. It also updates the later cross-survey results and the SN 2023ema rescue.
 
-The B-band maximum headline chart shows the earlier three HSC supernovae, the Ni et al. (2023) benchmark curves, the M_V = -13 line, and the new detections and 5-sigma limits.
+The B-band maximum headline chart shows the earlier three HSC supernovae, the Ni et al. (2023) benchmark curves, the M_V = -13 line, the strict early detections, and the other plotted detections and 5-sigma limits.
+
+The final chart shows only 5-sigma upper limits that are fainter than M_V = -13. These limits sit below the dashed M_V = -13 line. The chart does not show upper limits that are brighter than M_V = -13. The earlier HSC limit SN 2023jdk (M_V > -15.84) is brighter than M_V = -13, so the chart does not show it. The tables keep every limit.
+
+The final chart does not plot proxy-phased points of the non-strict detection classes. These classes are the brighter pre-discovery or early detections, the early-bright near-misses, the detections before first light, and the detections after age 2 days. The chart keeps the strict early detections even when they use the proxy B-max. SN 2013bz uses the proxy and stays on the chart. The chart also keeps the named reference supernovae and the Ni et al. (2023) benchmark curves.
 
 - Full range: `results/plots/headline_bmax_three_sne_2020_2026.png` and `.pdf`
 - Zoom from rest-frame -20 to -13 days: `results/plots/headline_bmax_three_sne_2020_2026_zoom_m20_m13.png` and `.pdf`

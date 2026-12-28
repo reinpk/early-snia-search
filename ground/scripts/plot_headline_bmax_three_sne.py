@@ -105,6 +105,8 @@ def fit_salt2_bmax(df_ztf, z, mjd_min, mjd_max, name):
 EXT_COEFF = {"HSC-g": 3.237, "HSC-r2": 2.176, "HSC-z": 1.217}
 BAND_TO_V = {"HSC-g": -0.01, "HSC-r2": -0.01, "HSC-z": +0.30}
 
+DROP_LABELED_UL = {"2023jdk"}  # M_V > -15.84 is brighter than -13; not shown on the final chart
+
 UL_STYLE = {
     "2022joj": dict(color="#1b7837", label="SN 2022joj HSC-g"),
     "2022lxq": dict(color="#6a3d9a", label="SN 2022lxq HSC-g (2 nights)"),
@@ -253,7 +255,7 @@ def main():
 
     # M_V = -13 mission threshold line
     ax.axhline(-13.0, color="#444444", ls="--", lw=1.25, alpha=0.85, zorder=2)
-    ax.text(14.5, -12.82, r"Search threshold ($M_V = -13$)", ha="right", va="top",
+    ax.text(2.0, -13.35, r"Search threshold ($M_V = -13$)", ha="right", va="top",
             fontsize=10.5, color="#333333", style="italic")
 
     # Plot Ni et al. 2023 comparison curves (muted background so our 3 SNe stand out cleanly)
@@ -318,15 +320,15 @@ def main():
     )
     ax.annotate(
         f"SN 2021sve (HSC-g)\n{sve_x0:.1f} d, M = {sve_y0:.2f} -> {float(sve_hsc['abs_mag'].iloc[1]):.2f}\n(+0.53 mag rise in 3.1 h!)",
-        xy=(sve_x0, sve_y0), xytext=(-10.8, -11.9),
+        xy=(sve_x0, sve_y0), xytext=(-9.6, -14.50),
         fontsize=9.5, fontweight="bold", color="#005587",
         bbox=dict(boxstyle="round,pad=0.3", fc="white", ec=c_sve, alpha=0.92),
-        arrowprops=dict(arrowstyle="->", color=c_sve, lw=1.2, connectionstyle="arc3,rad=0.15"),
+        arrowprops=dict(arrowstyle="->", color=c_sve, lw=1.2, connectionstyle="arc3,rad=0.46"),
         zorder=12,
     )
     ax.annotate(
         f"SN 2021dlb (HSC-r2)\n{dlb_x0:.1f} d, M = {dlb_y0:.2f} (50-sigma)",
-        xy=(dlb_x0, dlb_y0), xytext=(-23.3, -12.75),
+        xy=(dlb_x0, dlb_y0), xytext=(-12.6, -13.75),
         fontsize=9.5, fontweight="bold", color="#a64300",
         bbox=dict(boxstyle="round,pad=0.3", fc="white", ec=c_dlb, alpha=0.92),
         arrowprops=dict(arrowstyle="->", color=c_dlb, lw=1.2, connectionstyle="arc3,rad=-0.18"),
@@ -336,11 +338,15 @@ def main():
     # Four deep upper-limit targets: downward triangles at the 5-sigma M_V limit.
     # No connecting lines: these are non-detections.
     for sn, st in UL_STYLE.items():
+        if sn in DROP_LABELED_UL:
+            continue
         sub = ul[ul["sn_id"] == sn]
         ax.plot(sub["phase_bmax_rest_d"], sub["M_V_lim5"], ls="none", marker="v", ms=11,
                 mfc=st["color"], mec="black", mew=0.9, zorder=8)
         for _, x in sub.iterrows():
-            ax.annotate("", xy=(x["phase_bmax_rest_d"], x["M_V_lim5"] + 0.62),
+            # Keep the joj arrow tip above its callout box.
+            tip = 0.40 if sn in ("2022joj", "2022lxq") else 0.62
+            ax.annotate("", xy=(x["phase_bmax_rest_d"], x["M_V_lim5"] + tip),
                         xytext=(x["phase_bmax_rest_d"], x["M_V_lim5"] + 0.05),
                         arrowprops=dict(arrowstyle="-|>", color=st["color"], lw=1.4,
                                         mutation_scale=11), zorder=8)
@@ -356,31 +362,26 @@ def main():
     arr = lambda col: dict(arrowstyle="->", color=col, lw=1.1)
     ax.annotate(
         f"SN 2022joj (HSC-g)\n{joj['phase_bmax_rest_d']:.1f} d, $M_V$ > {joj['M_V_lim5']:.2f}",
-        xy=(joj["phase_bmax_rest_d"], joj["M_V_lim5"]), xytext=(-23.45, -10.55),
+        xy=(joj["phase_bmax_rest_d"], joj["M_V_lim5"]), xytext=(-23.45, -10.02),
         fontsize=8.8, fontweight="bold", color=UL_STYLE["2022joj"]["color"],
         bbox=box(UL_STYLE["2022joj"]["color"]), arrowprops=arr(UL_STYLE["2022joj"]["color"]), zorder=12)
     ax.annotate(
         f"SN 2022lxq (HSC-g, 2 nights)\n{lxq0['phase_bmax_rest_d']:.1f} d, $M_V$ > {lxq0['M_V_lim5']:.2f}"
         f"\n{lxq1['phase_bmax_rest_d']:.1f} d, $M_V$ > {lxq1['M_V_lim5']:.2f}",
-        xy=(lxq1["phase_bmax_rest_d"], lxq1["M_V_lim5"]), xytext=(-16.3, -9.95),
+        xy=(lxq1["phase_bmax_rest_d"], lxq1["M_V_lim5"]), xytext=(-14.3, -9.95),
         fontsize=8.8, fontweight="bold", color=UL_STYLE["2022lxq"]["color"],
         bbox=box(UL_STYLE["2022lxq"]["color"]), arrowprops=arr(UL_STYLE["2022lxq"]["color"]), zorder=12)
     ax.annotate(
         f"SN 2023eqp (HSC-g)\n{eqp['phase_bmax_rest_d']:.1f} d, $M_V$ > {eqp['M_V_lim5']:.2f}",
-        xy=(eqp["phase_bmax_rest_d"], eqp["M_V_lim5"] + 0.62), xytext=(-14.3, -11.35),
+        xy=(eqp["phase_bmax_rest_d"], eqp["M_V_lim5"] + 0.62), xytext=(-4.2, -10.35),
         fontsize=8.8, fontweight="bold", color=UL_STYLE["2023eqp"]["color"],
         bbox=box(UL_STYLE["2023eqp"]["color"]), arrowprops=arr(UL_STYLE["2023eqp"]["color"]), zorder=12)
-    ax.annotate(
-        f"SN 2023jdk (HSC-z)\n{jdk['phase_bmax_rest_d']:.1f} d, $M_V$ > {jdk['M_V_lim5']:.2f}",
-        xy=(jdk["phase_bmax_rest_d"], jdk["M_V_lim5"]), xytext=(-10.6, -16.75),
-        fontsize=8.8, fontweight="bold", color="#111111",
-        bbox=box("#111111"), arrowprops=arr("#111111"), zorder=12)
 
     ax.set_xlim(-23.8, 15.0)
     ax.set_ylim(-9.8, -19.85)
     ax.set_xlabel("Rest-frame days since $B$-band maximum (SALT2)", fontsize=13.5)
     ax.set_ylabel("AB absolute magnitude (MW extinction corrected)", fontsize=13.5)
-    ax.set_title("INTERMEDIATE 2013/14-2026: Early Type Ia Detections and 5-sigma Upper Limits vs. B-band Maximum",
+    ax.set_title(r"FINAL 2013/14–2026: Early Type Ia Detections and 5$\sigma$ Upper Limits vs. B-band Maximum",
                  fontsize=12.5, fontweight="bold", pad=10)
 
     # Right y-axis: Flux at 10 pc
@@ -405,7 +406,7 @@ def main():
     ] + [
         Line2D([0], [0], marker="v", ls="none", ms=9, mfc=st["color"], mec="black", mew=0.8,
                label=st["label"] + " 5-sigma upper limit")
-        for st in UL_STYLE.values()
+        for sn, st in UL_STYLE.items() if sn not in DROP_LABELED_UL
     ]
     ax.legend(handles=handles, loc="lower right", ncol=1, fontsize=8.8, frameon=True, framealpha=0.93, edgecolor="#cccccc")
 
@@ -418,6 +419,18 @@ def main():
         # Do not redraw the three highlighted HSC supernovae or the four labeled deep limits.
         skip = {"SN 2023agm", "SN 2021sve", "SN 2021dlb", "SN 2022joj", "SN 2022lxq", "SN 2023eqp", "SN 2023jdk"}
         pts = pts[~pts["iau_name"].isin(skip)]
+        n_overlay_before = len(pts)
+        is_proxy = ~pts["bmax_method"].astype(str).str.startswith("SALT2")
+        # Final chart rules (Peter, 2026-12-28):
+        # 1. Keep only 5-sigma upper limits fainter than M_V = -13 (below the dashed line).
+        drop_shallow_ul = (pts["kind"] == "upper_limit") & ~(pts["M_V"] > -13.0)
+        # 2. Drop proxy-phased (open-symbol) points of the non-strict detection classes.
+        #    Strict early detections stay even when they use the proxy B-max (SN 2013bz).
+        nonstrict = pts["kind"].isin(["near_miss", "brighter_detection", "pre_tfl_detection", "post_2d_detection"])
+        drop_proxy = nonstrict & is_proxy
+        print("dropped shallow upper limits", int(drop_shallow_ul.sum()),
+              "| dropped proxy non-strict detections", int(drop_proxy.sum()))
+        pts = pts[~(drop_shallow_ul | drop_proxy)].copy()
         styles = {
             "strict": dict(marker="*", s=160, c="#e31a1c", label="Strict early detection (age < 2 d, M_V > -13)"),
             "near_miss": dict(marker="o", s=42, c="#ff7f00", label="Near-miss early detection (age < 2 d, M_V near -13)"),
@@ -445,7 +458,13 @@ def main():
                                 arrowprops=dict(arrowstyle="-|>", color="#4d4d4d", lw=0.6, mutation_scale=6),
                                 zorder=5)
         # Label the three new strict DECam detections.
-        for name, dx, dy in [("SN 2013bz", 0.3, 0.55), ("SN 2022tvz", 0.3, -0.55), ("SN 2021kvm", -0.2, 0.7)]:
+        # Spread the three new DECam strict labels apart, each with a clear leader line.
+        strict_label_pos = {
+            "SN 2021kvm": (-3.6, -12.45),
+            "SN 2022tvz": (-3.6, -11.92),
+            "SN 2013bz": (-3.6, -11.39),
+        }
+        for name, (tx, ty) in strict_label_pos.items():
             sub = pts[(pts["iau_name"] == name) & (pts["kind"] == "strict")]
             if sub.empty:
                 continue
@@ -453,9 +472,10 @@ def main():
             ax.annotate(
                 f"{name}\n{x['phase_bmax_rest_d']:.1f} d, $M_V$={x['M_V']:.2f}",
                 xy=(x["phase_bmax_rest_d"], x["M_V"]),
-                xytext=(x["phase_bmax_rest_d"] + dx, x["M_V"] + dy),
-                fontsize=7.6, color="#a50f15",
-                arrowprops=dict(arrowstyle="->", color="#a50f15", lw=0.8),
+                xytext=(tx, ty), ha="center", va="center",
+                fontsize=7.8, fontweight="bold", color="#a50f15",
+                bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="#a50f15", alpha=0.92),
+                arrowprops=dict(arrowstyle="->", color="#a50f15", lw=0.9, shrinkB=4),
                 zorder=13,
             )
         extra = []
@@ -463,13 +483,19 @@ def main():
             if (pts["kind"] == kind).any():
                 extra.append(Line2D([0], [0], marker=st["marker"], ls="none", ms=8 if kind == "strict" else 6,
                                     color=st["c"], markeredgecolor="black", label=st["label"]))
-        extra.append(Line2D([0], [0], marker="o", ls="none", ms=6, markerfacecolor="none",
-                            markeredgecolor="#333333", label="Open symbol: B-max from t_fl + 18.5 d proxy"))
+        if (~pts["bmax_method"].astype(str).str.startswith("SALT2")).any():
+            extra.append(Line2D([0], [0], marker="o", ls="none", ms=6, markerfacecolor="none",
+                                markeredgecolor="#333333", label="Open symbol: B-max from t_fl + 18.5 d proxy"))
         old_leg = ax.get_legend()
         handles = list(old_leg.legend_handles) if old_leg is not None else []
         ax.legend(handles=handles + extra, loc="lower right", ncol=1, fontsize=7.4,
                   frameon=True, framealpha=0.93, edgecolor="#cccccc")
-        print("overlay points", len(pts), pts["kind"].value_counts().to_dict())
+        print("overlay points", len(pts), "of", n_overlay_before, pts["kind"].value_counts().to_dict())
+        print("overlay proxy points kept", int((~pts["bmax_method"].astype(str).str.startswith("SALT2")).sum()),
+              pts[~pts["bmax_method"].astype(str).str.startswith("SALT2")]["kind"].value_counts().to_dict())
+        xl = ax.get_xlim()
+        inwin = pts[(pts["phase_bmax_rest_d"] >= xl[0]) & (pts["phase_bmax_rest_d"] <= xl[1])]
+        print("overlay points inside full x-range", len(inwin), inwin["kind"].value_counts().to_dict())
 
     fig.tight_layout()
     # Full-range chart
@@ -495,6 +521,31 @@ def main():
             if txt.get_visible():
                 hidden.append(txt)
                 txt.set_visible(False)
+    # Zoom-only label positions (inside the -20 to -13 d window), chosen in open areas.
+    zoom_pos = {
+        "SN 2021kvm": (-19.05, -10.55),
+        "SN 2022tvz": (-17.35, -10.55),
+        "SN 2013bz": (-16.05, -10.55),
+        "SN 2023eqp": (-14.05, -10.55),
+    }
+    for txt in ax.texts:
+        t = txt.get_text()
+        for key, (zx, zy) in zoom_pos.items():
+            if t.startswith(key):
+                txt.set_position((zx, zy))
+                if not txt.get_visible():
+                    txt.set_visible(True)
+                    if txt in hidden:
+                        hidden.remove(txt)
+    # Move the legend below the zoom axes so it covers no point and no callout.
+    leg = ax.get_legend()
+    if leg is not None:
+        leg.set_loc("upper center")
+        leg.set_bbox_to_anchor((0.5, -0.13))
+        handles_z = list(leg.legend_handles)
+        leg.remove()
+        ax.legend(handles=handles_z, loc="upper center", bbox_to_anchor=(0.5, -0.13),
+                  ncol=4, fontsize=7.4, frameon=True, framealpha=0.93, edgecolor="#cccccc")
     ax.set_xlim(ZLO, ZHI)
     ax.set_title(full_title + "  (early-rise zoom: -20 to -13 d)",
                  fontsize=11.5, fontweight="bold", pad=10)

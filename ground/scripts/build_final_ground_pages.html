@@ -1,0 +1,77 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@page { size: letter; margin: 0.7in 0.75in; }
+body { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 10.5pt; color: #1e293b; line-height: 1.45; }
+h1 { font-size: 17pt; margin: 0 0 6px 0; color: #0f172a; }
+h2 { font-size: 13pt; margin: 14px 0 6px 0; color: #0f172a; border-bottom: 1px solid #cbd5e1; padding-bottom: 3px; }
+p { margin: 4px 0; }
+ul { margin: 4px 0 4px 18px; padding: 0; }
+.page { page-break-after: always; }
+.note { background: #f0fdf4; border-left: 4px solid #0f766e; padding: 6px 10px; margin: 8px 0; }
+img { width: 100%; border: 0.6px solid #cbd5e1; }
+.cap { font-size: 9pt; color: #334155; margin-top: 6px; }
+</style></head><body>
+
+<div class="page">
+<h1>Early Type Ia ground search: final result</h1>
+<p><b>FINAL RESULT.</b> Report date: 2026-12-28 (MT).</p>
+<p>This report covers the ground search from 2013/14 through 2026. The full ground archive is completely reduced.</p>
+
+<h2>Coverage</h2>
+<p>The extended list has 406 full-archive candidates: 343 DECam and 63 Subaru HSC.</p>
+<p>All 406 candidates have a result row on disk.</p>
+<p>Usable DECam photometry: 240 targets. DECam with no valid data: 103 targets.</p>
+<p>Usable HSC full-archive photometry: 50 targets. HSC failed or no valid data: 13 targets.</p>
+<p>Most DECam cases with no valid data are geometric CCD misses.</p>
+
+<h2>Strict early detections (age &lt; 2 d and M<sub>V</sub> &gt; &minus;13)</h2>
+<p>The earlier 2020-2026 search found 2 new strict ZTF detections: SN 2021qvv and SN 2026afco.</p>
+<p>The DECam full-archive reduction flags 3 more strict early detections. All 3 use a cross-survey template and have a color-term caveat.</p>
+<ul>
+<li><b>SN 2013bz:</b> DECam r, 6 h stack, MJD 56400.175, age +1.87 d, 3.10 d before discovery, SNR 22.15, r = 21.301, M<sub>V</sub> = &minus;12.856. The first-light time is a discovery-minus-5-day proxy.</li>
+<li><b>SN 2022tvz:</b> DECam i, 2 h stack, MJD 59825.126, age +1.34 d, 6.73 d before discovery, SNR 9.57, i = 22.104, M<sub>V</sub> = &minus;12.977.</li>
+<li><b>SN 2021kvm:</b> DECam i, single epoch, MJD 59327.277, age +0.26 d, 7.18 d before discovery, SNR 6.91, i = 22.671, M<sub>V</sub> = &minus;12.769.</li>
+</ul>
+<p>The HSC reductions add 0 strict early detections.</p>
+<div class="note">The literature check of novelty for the 3 DECam rows is not yet finished. SN 2013bz has a published light-curve study (Tiwari et al. 2023).</div>
+</div>
+
+<div class="page">
+<h1>Near-misses, brighter detections, and upper limits</h1>
+<h2>Near-misses and brighter pre-discovery detections</h2>
+<p>DECam class EARLY_BRIGHT_NEARMISS: 129 targets.</p>
+<p>85 are before estimated first light. 43 are at age 0 to 2 d and are brighter than M<sub>V</sub> = &minus;13.</p>
+<p>Closest early DECam cases to M<sub>V</sub> = &minus;13:</p>
+<ul>
+<li>SN 2025muf, age 0.78 d, M<sub>V</sub> = &minus;13.55, SNR 11.2, g.</li>
+<li>SN 2022sai, age 0.96 d, M<sub>V</sub> = &minus;13.99, SNR 8.6, i.</li>
+</ul>
+<p>Earlier HSC near-misses: SN 2021sve, M<sub>V</sub> = &minus;13.71, and SN 2021dlb, M<sub>V</sub> = &minus;13.73.</p>
+<p>HSC full archive: 6 early bright targets, all brighter than M<sub>V</sub> = &minus;13.</p>
+
+<h2>Deep upper limits</h2>
+<p>DECam 5-sigma upper-limit targets: 108. 21 limits are fainter than M<sub>V</sub> = &minus;13.</p>
+<p>HSC full-archive upper-limit bins: 40. 6 limits are fainter than M<sub>V</sub> = &minus;13.</p>
+<p>Earlier HSC limits: SN 2022joj M<sub>V</sub> &gt; &minus;11.19; SN 2022lxq M<sub>V</sub> &gt; &minus;10.99 and &minus;11.14; SN 2023eqp M<sub>V</sub> &gt; &minus;12.64; SN 2023jdk M<sub>V</sub> &gt; &minus;15.84.</p>
+<p>SN 2023ema: no difference image. Direct limit M<sub>V</sub> &gt; &minus;17.23 at age &minus;1.77 d.</p>
+
+<h2>Chart phase and chart rules</h2>
+<p>SALT2 B-band maximum is used when a usable ZTF fit exists. Otherwise the chart uses B-max = t<sub>fl</sub> + 18.5*(1+z) days.</p>
+<p>The final chart shows only 5-sigma upper limits that are fainter than M<sub>V</sub> = &minus;13. These limits sit below the dashed M<sub>V</sub> = &minus;13 line. The tables keep every limit.</p>
+<p>The final chart does not plot proxy-phased points of the non-strict detection classes. Open symbols remain only on the few kept strict or reference points that use the proxy B-max. SN 2013bz uses the proxy and stays on the chart.</p>
+<p>The blue squares are detections before the estimated first-light time.</p>
+<p>This is the final result. Some targets have no usable photometry because the public frames do not cover the source or do not support photometry.</p>
+</div>
+
+<div class="page">
+<h2>Full-range B-band maximum chart. Final 2013/14&ndash;2026.</h2>
+<img src="file:///workspace/early-snia-search/ground/results/plots/headline_bmax_three_sne_2020_2026.png">
+<div class="cap">The chart shows only 5-sigma upper limits fainter than M<sub>V</sub> = &minus;13. It does not show proxy-phased non-strict detections. The three new DECam strict detections are SN 2013bz, SN 2022tvz, and SN 2021kvm.</div>
+</div>
+
+<div>
+<h2>Zoom: rest-frame &minus;20 to &minus;13 days from B-band maximum.</h2>
+<img src="file:///workspace/early-snia-search/ground/results/plots/headline_bmax_three_sne_2020_2026_zoom_m20_m13.png">
+<div class="cap">The legend is below the axes. It covers no plotted point and no callout.</div>
+</div>
+
+</body></html>
