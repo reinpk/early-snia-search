@@ -32,3 +32,7 @@ debug/
 *.log
 .DS_Store
 pdf_build/
+data/hsc_batch_frames/
+ground/data/hsc_batch_frames/
+data/hsc_batch/
+ground/data/hsc_batch/

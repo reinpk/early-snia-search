@@ -1,12 +1,12 @@
 # Early ground-based observations of Type Ia supernovae, 2020-2026
 
-Report updated on 2026-12-27 (19:25 MT) with completed Subaru HSC forced PSF difference photometry for SN 2023agm, bundled with the companion 2018-2026 TESS analysis (`/workspace/early-snia-tess/REPORT.md`).
+Report updated on 2026-12-27 (21:35 MT) with completed Subaru HSC batch photometry for all 17 early-coverage 2020-2026 targets (16 reduced + SN 2020adeu non-sky note), bundled with the companion 2018-2026 TESS analysis (`/workspace/early-snia-tess/REPORT.md`).
 
 ## Executive summary
 
 This search looked for previously unknown ground-based observations of Type Ia supernovae at age < 2 days and fainter than absolute V magnitude -13 (M_V > -13). We searched public sub-12-hour archives from ZTF (d <= 80 Mpc), DECam (d <= 300 Mpc), and Subaru HSC (d <= 600 Mpc).
 
-We built a cleaned catalog of 9,264 spectroscopically confirmed Type Ia supernovae from December 2020 to December 2026. We completed forced PSF difference photometry and rolling time-bin stacking on 31 verified-redshift priority targets (19 ZTF, 11 DECam, and 1 Subaru HSC).
+We built a cleaned catalog of 9,264 spectroscopically confirmed Type Ia supernovae from December 2020 to December 2026. We completed forced PSF difference photometry and rolling time-bin stacking on 46 verified-redshift priority targets (19 ZTF, 11 DECam, and 16 Subaru HSC; plus 1 additional HSC target, SN 2020adeu, whose 6 SMOKA frames proved to be dome flats). Across the entire holistic 2020-2026 ground dataset, the strict count of newly identified unknown early detections passing both age < 2 d AND M_V > -13 remains **2** (SN 2021qvv and SN 2026afco).
 
 - **Two new unreported ultra-early ZTF detections meet both cuts (age < 2 days and M_V > -13) without heavy host dust**:
   - **SN 2021qvv** (Ia-91bg-like, d = 15.3 Mpc, ZTF): Detected at MJD 59386.23 in `zi` at 6.83 sigma (i = 18.92, M_V = -11.89, fitted age 0.05 d, 2.02 d before ATLAS TNS discovery). One day later, stacked `zg` detects it at 6.53 sigma (M_V = -12.85). Empirical 140-aperture bootstrap gives p_pre = 0.0036 across 561 pre-explosion control trials. No paper reports this early epoch (Graur et al. 2023 studied late-time NIR only).
@@ -163,7 +163,7 @@ All 9,264 catalog targets (`d <= 600 Mpc`) were queried against the public SMOKA
 | Pre-explosion baseline in `[t_fl - 5 d, t_fl - 2 d)` | 16 | In-window pre-explosion frames |
 | Stacked depth reaches `M_V > -13` | 19 | 13 with sub-12-hour cadence (model depth when `LIM_MAG` missing) |
 | Verified-z, sub-12-h, BOTH pre-baseline AND `[t_fl - 2 d, t_fl + 2 d]` | 1 | **SN 2023agm** (`ZTF23aaaypty`, rank #2 overall) |
-| Forced PSF difference photometry completed | 1 | **SN 2023agm** (39 clean science CCDs + 18 pre-2023 template CCDs via SMOKA) |
+| Forced PSF photometry completed (2020-2026) | 16 | **SN 2023agm** + 15 remaining early-coverage targets (10 template-subtracted, 5 no-template provisional; SN 2020adeu non-sky dome flats) |
 
 The combined 3-archive ranking (`results/priority_targets.csv`) contains 394 targets (199 DECam, 157 ZTF, 38 HSC).
 
@@ -191,3 +191,32 @@ The combined 3-archive ranking (`results/priority_targets.csv`) contains 394 tar
 - **SN 2023dyl** (`d = 195.5 Mpc`, `COSMOS UltraDeep field`): 18 x 300 s `HSC-i2` frames, pre-baseline only; also covered by DECam (82 exposures, sub-12-h).
 - **ZTF overlap among HSC 38**: `SN 2025izc` (4 ZTF exp, sub-12-h), `SN 2024pbd` (4 ZTF exp, sub-12-h), and `SN 2022lxq` (3 ZTF exp, non-sub-12-h).
 - **Data quality flags**: Four of the 38 targets carry `z_discrepancy_flag = True` (`SN 2020adeu`, `SN 2024pjj`, `SN 2025clw`, `SN 2020acmn`). Two targets matched non-science frames mis-tagged `OBJECT` (`SN 2020adeu` dome flats, `SN 2021zhx` `TEST` frames).
+
+### Completed Subaru HSC 16-target batch (remaining 2020-2026 early-coverage targets)
+
+Following SN 2023agm, we staged, downloaded, and reduced all 16 remaining 2020-2026 Subaru HSC early-coverage Type Ia candidates (91 single-CCD FITS frames total) using the same Pan-STARRS DR2 2nd-order astrometry, sigma-clipped pre-explosion template subtraction, Gaussian PSF matching, forced Moffat-PSF photometry, rolling <12 h stacking, and empirical control-aperture/LOO noise vetting (`scripts/run_hsc_batch_photometry.py`).
+
+- **Targets reduced**: 15 of 16. **SN 2020adeu** has no usable sky imagery: all 6 SMOKA science frames are On-Axis Dome Flat calibration exposures mislabeled as OBJECT, and its 1 template frame is TEST.
+- **Strict candidates (age < 2 d AND M_V > -13)**: **0** in the 16-target batch. Across the complete 2020-2026 ground project (46 reduced targets across ZTF, DECam, and Subaru HSC), the strict count remains **2** (SN 2021qvv and SN 2026afco).
+- **Notable near-misses (2 real vetted pre-discovery detections just brighter than M_V = -13)**:
+  - **SN 2021sve** (HSC-g, 2021-07-04, z = 0.0543, d = 242.2 Mpc): Vetted **14.1-sigma** point source on blank pre-explosion sky, 3.9 d before discovery (age +1.06 d vs catalog t_fl; -13.90 d and -13.78 d vs SALT2 B-band maximum at MJD 59414.06 +/- 0.14, x1 = -2.50). Stack magnitude is g = 23.29 AB (M_V = -13.71). Across the two 50 s frames separated by 3.07 hours, the supernova brightened in real time from g = 23.47 (M_V = -13.53, 14.7-sigma) to g = 22.94 (M_V = -14.06, 10.4-sigma) -- only 0.53 mag brighter than M_V = -13.
+  - **SN 2021dlb** (HSC-r2, 2021-02-15, z = 0.0334, d = 146.8 Mpc): Vetted **50.2-sigma** point source on blank pre-explosion sky, 4.8 d before discovery (age +0.20 d vs catalog t_fl; -17.01 d vs SALT2 B-band maximum at MJD 59278.20 +/- 0.09, x1 = +0.25). Magnitude is r2 = 22.19 AB (M_V = -13.73), only 0.73 mag brighter than M_V = -13.
+- **Brighter pre-discovery detections (3 near M_V = -16)**:
+  - **SN 2022mbh** (HSC-g, 2022-05-30, 5.9 d pre-discovery): 108.0-sigma, g = 20.63 AB, M_V = -16.13 (1 pre-explosion template).
+  - **SN 2021apd** (HSC-z, 2021-01-07, 5.9 d pre-discovery): 10.7-sigma, z = 21.60 AB, M_V = -16.44 (3 consistent frames; its 2 HSC-r2 frames fell off-chip after PS1 astrometry).
+  - **SN 2022jdt** (HSC-g, 2022-04-27, 3.8 d pre-discovery): 92.4-sigma, g = 21.57 AB, M_V = -16.97 (both 60 s frames agree to 0.003 mag).
+- **Disqualified host-core artifact (1)**: **SN 2022mdz** (HSC-g, 2022-05-31) showed a 39.3-sigma stack residual, but its 3 frames taken over 37 minutes swung from +97.0 uJy to +13.7 uJy to -10.8 uJy with a clear host-galaxy core dipole in the difference image. We disqualify it as host_residual_artifact.
+- **No-template provisional targets (5, direct non-subtracted photometry only)**: SN 2022oie (HSC-z, 5-sigma sky limit M_V > -12.09), SN 2024pjj (HSC-z, M_V > -15.87), SN 2022lov (HSC-g, M_V > -15.52), SN 2025jyw (EB-gri, M_V > -15.54), and SN 2023ema (HSC-g, M_V > -17.23; single pre-explosion template failed astrometry).
+- **Headline B-band maximum figure**: `results/plots/headline_bmax_three_sne_2020_2026.png` (and .pdf, with `headline_bmax_three_sne_2020_2026_README.md`) shows all three newly added Subaru HSC early Type Ia supernovae (**SN 2023agm**, **SN 2021sve**, and **SN 2021dlb**) on a uniform SALT2 rest-frame B-band maximum phase axis alongside the Ni et al. (2023) benchmark early light curves and the M_V = -13 search threshold.
+
+#### Deep Early Upper Limits (Subaru HSC Vetted 5-Sigma Stacked Non-Detections)
+
+These deep template-subtracted non-detections place direct empirical constraints on early Type Ia rise and shock-interaction models (`results/hsc_batch_deep_upper_limits.csv`):
+
+| Target | Filter | UT Date | MJD | Rest Age vs t_fl (d) | Pre-Discovery (d) | Exposures | 5-Sigma Mag Limit (AB) | 5-Sigma M_V Limit |
+| --- | --- | --- | --- | ---: | ---: | --- | ---: | ---: |
+| SN 2022joj | HSC-g | 2022-05-01 | 59700.47 | -1.8 | 6.6 | 2x60s | g > 24.52 | M_V > -11.19 |
+| SN 2022lxq | HSC-g | 2022-05-30 | 59729.46 | +0.26 | 4.7 | 70s | g > 23.38 | M_V > -10.99 |
+| SN 2022lxq | HSC-g | 2022-05-31 | 59730.45 | +1.23 | 3.7 | 70s | g > 23.24 | M_V > -11.14 |
+| SN 2023eqp | HSC-g | 2023-03-25 | 60028.37 | +1.65 | 3.2 | 2x50s | g > 23.22 | M_V > -12.64 |
+| SN 2023jdk | HSC-z | 2023-05-14 | 60078.43 | +0.91 | 3.5 | 80s | z > 22.71 | M_V > -15.84 |

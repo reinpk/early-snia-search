@@ -1,0 +1,297 @@
+#!/usr/bin/env python3
+"""Publication-grade B-band maximum headline chart showing all THREE new Subaru HSC
+early Type Ia supernovae (SN 2023agm, SN 2021sve, SN 2021dlb) alongside Ni et al.
+(2023) benchmark early light curves (SN 2018aoz, SN 2011fe, SN 2018oh, SN 2017cbv).
+
+Fits SALT2 (sncosmo) B-band maximum to ZTF g/r photometry for all three SNe so
+all three share a uniform, physical rest-frame phase axis (days since B-max).
+"""
+import json
+import warnings
+warnings.filterwarnings("ignore")
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import requests
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
+from astropy.table import Table
+import sncosmo
+
+ROOT = Path("/workspace/early-snia-ground")
+RES = ROOT / "results"
+LC_DIR = RES / "lightcurves"
+PLOTS = RES / "plots"
+DIG = PLOTS / "digitize"
+
+JY_10PC = 3631.0 * 1e-23  # erg s^-1 cm^-2 Hz^-1 at 10 pc
+
+
+def fetch_alerce_ztf(sn_id, oid, ra, dec):
+    out_csv = LC_DIR / f"{sn_id}_ztf_alerce.csv"
+    if out_csv.exists() and out_csv.stat().st_size > 200:
+        return pd.read_csv(out_csv)
+    r = requests.get(f"https://api.alerce.online/ztf/v1/objects/{oid}/detections", timeout=30)
+    r.raise_for_status()
+    dets = r.json()
+    rows = []
+    for d in dets:
+        fid = d.get("fid")
+        if fid not in (1, 2):
+            continue
+        mag = d.get("magpsf")
+        emag = d.get("sigmapsf")
+        mjd = d.get("mjd")
+        if mag is None or emag is None or mjd is None:
+            continue
+        flux_ujy = 10.0 ** (0.4 * (23.9 - mag))
+        err_ujy = flux_ujy * emag / 1.0857362
+        rows.append({
+            "oid": oid, "mjd": float(mjd),
+            "filter": "zg" if fid == 1 else "zr",
+            "band": "ztfg" if fid == 1 else "ztfr",
+            "mag_ab": float(mag), "mag_err": float(emag),
+            "flux_ujy": float(flux_ujy), "flux_err_ujy": float(err_ujy),
+        })
+    df = pd.DataFrame(rows).sort_values("mjd").reset_index(drop=True)
+    df.to_csv(out_csv, index=False)
+    return df
+
+
+def fit_salt2_bmax(df_ztf, z, mjd_min, mjd_max, name):
+    sel = df_ztf[(df_ztf["mjd"] >= mjd_min) & (df_ztf["mjd"] <= mjd_max)].copy()
+    t = Table()
+    t["mjd"] = sel["mjd"].values
+    t["band"] = sel["band"].values
+    t["flux"] = sel["flux_ujy"].values
+    t["fluxerr"] = np.maximum(sel["flux_err_ujy"].values, 0.03 * sel["flux_ujy"].values)
+    t["zp"] = np.full(len(sel), 23.9)
+    t["zpsys"] = np.array(["ab"] * len(sel))
+    model = sncosmo.Model(source="salt2")
+    model.set(z=z)
+    fres, fit = sncosmo.fit_lc(t, model, ["t0", "x0", "x1", "c"])
+    t0 = float(fit.get("t0"))
+    tt = np.linspace(t0 - 8, t0 + 10, 1801)
+    bflux = fit.bandflux("bessellb", tt, zp=23.9, zpsys="ab")
+    mjd_bmax = float(tt[np.nanargmax(bflux)])
+    chi2_red = float(fres.chisq / max(1, fres.ndof))
+    bmax_err = float(fres.errors["t0"]) * max(1.0, np.sqrt(chi2_red))
+    salt = {n: float(v) for n, v in zip(fres.param_names, fres.parameters)}
+    info = {
+        "name": name,
+        "z": z,
+        "n_ztf_points": int(len(sel)),
+        "mjd_bmax": mjd_bmax,
+        "mjd_bmax_err": bmax_err,
+        "salt2_t0": t0,
+        "x1": salt["x1"],
+        "c": salt["c"],
+        "chi2": float(fres.chisq),
+        "ndof": int(fres.ndof),
+    }
+    print(f"[{name}] SALT2 B-max = MJD {mjd_bmax:.2f} +/- {bmax_err:.2f} (n={len(sel)}, x1={salt['x1']:.2f}, c={salt['c']:.2f}, chi2/ndof={chi2_red:.2f})")
+    return info
+
+
+def main():
+    # 1. Load SN 2023agm (already fitted & assembled)
+    agm_fit = json.loads((PLOTS / "SN_2023agm_bmax_fit.json").read_text())
+    agm_df = pd.read_csv(PLOTS / "SN_2023agm_photometry_assembled.csv")
+    agm_hsc = agm_df[(agm_df["source"] == "Subaru HSC") & (agm_df["detection"] == True)].copy()
+    agm_ztf = agm_df[(agm_df["source"] == "ZTF") & (agm_df["detection"] == True) & (~agm_df["note"].str.contains("shallow", na=False))].copy()
+
+    # 2. Fetch ZTF + fit SALT2 B-max for SN 2021sve and SN 2021dlb
+    matches = pd.read_csv(RES / "hsc_matches.csv").set_index("sn_id")
+
+    sve_m = matches.loc["2021sve"]
+    sve_z, sve_dm, sve_av = float(sve_m["z"]), float(sve_m["dist_mod"]), float(sve_m["av_mw"])
+    sve_ebv = sve_av / 3.1
+    sve_ztf = fetch_alerce_ztf("2021sve", "ZTF21abkaoxe", float(sve_m["ra_deg"]), float(sve_m["dec_deg"]))
+    sve_fit = fit_salt2_bmax(sve_ztf, sve_z, 59395, 59460, "SN 2021sve")
+    sve_hsc = pd.read_csv(LC_DIR / "2021sve_hsc_epochs.csv")
+    sve_hsc["phase_bmax"] = (sve_hsc["mjd"] - sve_fit["mjd_bmax"]) / (1.0 + sve_z)
+    sve_hsc["abs_mag"] = sve_hsc["mag_ab"] - sve_dm - 3.237 * sve_ebv
+    sve_ztf["phase_bmax"] = (sve_ztf["mjd"] - sve_fit["mjd_bmax"]) / (1.0 + sve_z)
+    sve_ztf["a_mw"] = sve_ztf["filter"].map({"zg": 3.303 * sve_ebv, "zr": 2.285 * sve_ebv})
+    sve_ztf["abs_mag"] = sve_ztf["mag_ab"] - sve_dm - sve_ztf["a_mw"]
+
+    dlb_m = matches.loc["2021dlb"]
+    dlb_z, dlb_dm, dlb_av = float(dlb_m["z"]), float(dlb_m["dist_mod"]), float(dlb_m["av_mw"])
+    dlb_ebv = dlb_av / 3.1
+    dlb_ztf = fetch_alerce_ztf("2021dlb", "ZTF21aamgcrv", float(dlb_m["ra_deg"]), float(dlb_m["dec_deg"]))
+    dlb_fit = fit_salt2_bmax(dlb_ztf, dlb_z, 59255, 59330, "SN 2021dlb")
+    dlb_hsc = pd.read_csv(LC_DIR / "2021dlb_hsc_epochs.csv")
+    dlb_hsc["phase_bmax"] = (dlb_hsc["mjd"] - dlb_fit["mjd_bmax"]) / (1.0 + dlb_z)
+    dlb_hsc["abs_mag"] = dlb_hsc["mag_ab"] - dlb_dm - 2.176 * dlb_ebv
+    dlb_ztf["phase_bmax"] = (dlb_ztf["mjd"] - dlb_fit["mjd_bmax"]) / (1.0 + dlb_z)
+    dlb_ztf["a_mw"] = dlb_ztf["filter"].map({"zg": 3.303 * dlb_ebv, "zr": 2.285 * dlb_ebv})
+    dlb_ztf["abs_mag"] = dlb_ztf["mag_ab"] - dlb_dm - dlb_ztf["a_mw"]
+
+    for lbl, hsc_d in [("SN 2023agm", agm_hsc), ("SN 2021sve", sve_hsc), ("SN 2021dlb", dlb_hsc)]:
+        ph_col = "phase_bmax_rest_d" if "phase_bmax_rest_d" in hsc_d.columns else "phase_bmax"
+        print(f"  {lbl} HSC points: phases={np.round(hsc_d[ph_col].values, 2)}, M={np.round(hsc_d['abs_mag'].values, 2)}")
+
+    fits_all = {
+        "SN 2023agm": {
+            "mjd_bmax": agm_fit["mjd_bmax"], "mjd_bmax_err": agm_fit["mjd_bmax_err"],
+            "z": agm_fit["z"], "dm": agm_fit["dm"], "x1": agm_fit["x1"], "c": agm_fit["c"],
+            "hsc_phases_bmax_d": [round(float(x), 2) for x in agm_hsc["phase_bmax_rest_d"]],
+            "hsc_abs_mags": [round(float(x), 2) for x in agm_hsc["abs_mag"]],
+        },
+        "SN 2021sve": {
+            **sve_fit, "dm": sve_dm,
+            "hsc_phases_bmax_d": [round(float(x), 2) for x in sve_hsc["phase_bmax"]],
+            "hsc_abs_mags": [round(float(x), 2) for x in sve_hsc["abs_mag"]],
+        },
+        "SN 2021dlb": {
+            **dlb_fit, "dm": dlb_dm,
+            "hsc_phases_bmax_d": [round(float(x), 2) for x in dlb_hsc["phase_bmax"]],
+            "hsc_abs_mags": [round(float(x), 2) for x in dlb_hsc["abs_mag"]],
+        },
+    }
+    (PLOTS / "headline_bmax_three_sne_2020_2026_bmax_fits.json").write_text(json.dumps(fits_all, indent=2) + "\n")
+
+    # 3. Load cleaned Ni et al. (2023) digitized comparison curves
+    main_comp = pd.read_csv(DIG / "ni2023_digitized_main_clean.csv")
+
+    plt.rcParams.update({
+        "font.family": "DejaVu Sans",
+        "font.size": 12.5,
+        "axes.linewidth": 1.15,
+        "xtick.direction": "in",
+        "ytick.direction": "in",
+        "xtick.top": True,
+        "ytick.right": False,
+        "xtick.major.size": 6,
+        "ytick.major.size": 6,
+        "xtick.minor.visible": True,
+        "ytick.minor.visible": True,
+    })
+
+    fig, ax = plt.subplots(figsize=(11.5, 7.8), dpi=300)
+
+    # M_V = -13 mission threshold line
+    ax.axhline(-13.0, color="#444444", ls="--", lw=1.25, alpha=0.85, zorder=2)
+    ax.text(14.5, -12.82, r"Search threshold ($M_V = -13$)", ha="right", va="top",
+            fontsize=10.5, color="#333333", style="italic")
+
+    # Plot Ni et al. 2023 comparison curves (muted background so our 3 SNe stand out cleanly)
+    COMP_STYLE = {
+        "2018aoz U": dict(color="#7ec8ca", marker="o", alpha=0.45, ms=4.5),
+        "2018aoz B": dict(color="#6c7bf0", marker="o", alpha=0.45, ms=4.5),
+        "2018aoz V": dict(color="#6ba85a", marker="o", alpha=0.45, ms=4.5),
+        "2018aoz r": dict(color="#f0be6e", marker="o", alpha=0.45, ms=4.5),
+        "2018aoz i": dict(color="#eb786c", marker="o", alpha=0.45, ms=4.5),
+        "2011fe g/V": dict(color="#555555", marker="s", alpha=0.60, ms=4.8),
+        "2018oh K2": dict(color="#b5b5b5", marker="o", alpha=0.50, ms=4.2),
+        "2017cbv V": dict(color="#555555", marker="D", alpha=0.55, ms=4.8),
+    }
+    for name, st in COMP_STYLE.items():
+        sub = main_comp[main_comp["series"] == name].sort_values("phase_bmax_d")
+        if name == "2011fe g/V":
+            ax.plot(sub["phase_bmax_d"], sub["abs_mag"], ls="--", lw=0.9, color="#666666", alpha=0.55, zorder=1)
+        ax.plot(sub["phase_bmax_d"], sub["abs_mag"], ls="none", marker=st["marker"], ms=st["ms"],
+                mfc="white", mec=st["color"], mew=1.0, alpha=st["alpha"], zorder=2)
+
+    # Plot our THREE supernovae: ZTF rise/peak + bold Subaru HSC early stars!
+    # --- SN 2023agm (magenta) ---
+    c_agm = "#c51b8a"
+    ax.plot(agm_ztf["phase_bmax_rest_d"], agm_ztf["abs_mag"], ls="none", marker="o", ms=5.0,
+            mfc=c_agm, mec="#4a0033", mew=0.6, alpha=0.80, zorder=5)
+    ax.errorbar(agm_hsc["phase_bmax_rest_d"], agm_hsc["abs_mag"], yerr=agm_hsc["mag_err"],
+                fmt="*", ms=15, color=c_agm, mec="black", mew=1.0, ecolor="black", elinewidth=1.0,
+                capsize=2.5, zorder=9)
+
+    # --- SN 2021sve (electric blue / teal) ---
+    c_sve = "#0072b2"
+    sve_ztf_p = sve_ztf[(sve_ztf["phase_bmax"] >= -20) & (sve_ztf["phase_bmax"] <= 15)]
+    ax.plot(sve_ztf_p["phase_bmax"], sve_ztf_p["abs_mag"], ls="none", marker="^", ms=5.5,
+            mfc=c_sve, mec="#002b47", mew=0.6, alpha=0.85, zorder=5)
+    sve_hsc_err = 1.0857362 / sve_hsc["snr"]
+    ax.errorbar(sve_hsc["phase_bmax"], sve_hsc["abs_mag"], yerr=sve_hsc_err,
+                fmt="*", ms=15.5, color="#00b4d8", mec="black", mew=1.0, ecolor="black", elinewidth=1.0,
+                capsize=2.5, zorder=10)
+
+    # --- SN 2021dlb (vermilion / orange-red) ---
+    c_dlb = "#d95f02"
+    dlb_ztf_p = dlb_ztf[(dlb_ztf["phase_bmax"] >= -20) & (dlb_ztf["phase_bmax"] <= 15)]
+    ax.plot(dlb_ztf_p["phase_bmax"], dlb_ztf_p["abs_mag"], ls="none", marker="D", ms=4.8,
+            mfc=c_dlb, mec="#5a2400", mew=0.6, alpha=0.85, zorder=5)
+    dlb_hsc_err = 1.0857362 / dlb_hsc["snr"]
+    ax.errorbar(dlb_hsc["phase_bmax"], dlb_hsc["abs_mag"], yerr=dlb_hsc_err,
+                fmt="*", ms=16.5, color="#ff6b00", mec="black", mew=1.0, ecolor="black", elinewidth=1.0,
+                capsize=2.5, zorder=11)
+
+    # Clean callout annotations for the three early HSC detections
+    agm_x0, agm_y0 = float(agm_hsc["phase_bmax_rest_d"].iloc[0]), float(agm_hsc["abs_mag"].iloc[0])
+    sve_x0, sve_y0 = float(sve_hsc["phase_bmax"].iloc[0]), float(sve_hsc["abs_mag"].iloc[0])
+    dlb_x0, dlb_y0 = float(dlb_hsc["phase_bmax"].iloc[0]), float(dlb_hsc["abs_mag"].iloc[0])
+
+    ax.annotate(
+        f"SN 2023agm (HSC-r2)\n4 nights ({agm_x0:.1f} to {float(agm_hsc['phase_bmax_rest_d'].iloc[-1]):.1f} d)\nM = {agm_y0:.2f} (12-sigma)",
+        xy=(float(agm_hsc["phase_bmax_rest_d"].iloc[1]), float(agm_hsc["abs_mag"].iloc[1])), xytext=(-10.8, -15.4),
+        fontsize=9.5, fontweight="bold", color="#8c0d62",
+        bbox=dict(boxstyle="round,pad=0.3", fc="white", ec=c_agm, alpha=0.92),
+        arrowprops=dict(arrowstyle="->", color=c_agm, lw=1.2, connectionstyle="arc3,rad=0.12"),
+        zorder=12,
+    )
+    ax.annotate(
+        f"SN 2021sve (HSC-g)\n{sve_x0:.1f} d, M = {sve_y0:.2f} -> {float(sve_hsc['abs_mag'].iloc[1]):.2f}\n(+0.53 mag rise in 3.1 h!)",
+        xy=(sve_x0, sve_y0), xytext=(-10.8, -11.9),
+        fontsize=9.5, fontweight="bold", color="#005587",
+        bbox=dict(boxstyle="round,pad=0.3", fc="white", ec=c_sve, alpha=0.92),
+        arrowprops=dict(arrowstyle="->", color=c_sve, lw=1.2, connectionstyle="arc3,rad=0.15"),
+        zorder=12,
+    )
+    ax.annotate(
+        f"SN 2021dlb (HSC-r2)\n{dlb_x0:.1f} d, M = {dlb_y0:.2f} (50-sigma)",
+        xy=(dlb_x0, dlb_y0), xytext=(-19.6, -11.5),
+        fontsize=9.5, fontweight="bold", color="#a64300",
+        bbox=dict(boxstyle="round,pad=0.3", fc="white", ec=c_dlb, alpha=0.92),
+        arrowprops=dict(arrowstyle="->", color=c_dlb, lw=1.2, connectionstyle="arc3,rad=-0.18"),
+        zorder=12,
+    )
+
+    ax.set_xlim(-20.0, 15.0)
+    ax.set_ylim(-9.8, -19.85)
+    ax.set_xlabel("Rest-frame days since $B$-band maximum (SALT2)", fontsize=13.5)
+    ax.set_ylabel("AB absolute magnitude (MW extinction corrected)", fontsize=13.5)
+    ax.set_title("2020-2026 Subaru HSC Unreported Early Type Ia Detections vs. Benchmark Early Light Curves",
+                 fontsize=13.5, fontweight="bold", pad=10)
+
+    # Right y-axis: Flux at 10 pc
+    axr = ax.twinx()
+    axr.set_yscale("log")
+    y_lo, y_hi = ax.get_ylim()
+    axr.set_ylim(JY_10PC * 10**(-0.4 * y_lo), JY_10PC * 10**(-0.4 * y_hi))
+    axr.set_ylabel(r"Flux at 10 pc (erg s$^{-1}$ cm$^{-2}$ Hz$^{-1}$)", fontsize=13)
+    axr.tick_params(direction="in", which="both")
+
+    # Legend (two clean groups in lower right)
+    handles = [
+        Line2D([0], [0], marker="*", ls="none", ms=13, color=c_agm, mec="black", mew=0.9, label="SN 2023agm HSC-r2 (this work)"),
+        Line2D([0], [0], marker="o", ls="none", ms=5.5, color=c_agm, mec="#4a0033", label="SN 2023agm ZTF g/r (forced PSF)"),
+        Line2D([0], [0], marker="*", ls="none", ms=13, color="#00b4d8", mec="black", mew=0.9, label="SN 2021sve HSC-g (this work, 3.1 h rise)"),
+        Line2D([0], [0], marker="^", ls="none", ms=6.0, color=c_sve, mec="#002b47", label="SN 2021sve ZTF g/r (ALeRCE)"),
+        Line2D([0], [0], marker="*", ls="none", ms=13, color="#ff6b00", mec="black", mew=0.9, label="SN 2021dlb HSC-r2 (this work)"),
+        Line2D([0], [0], marker="D", ls="none", ms=5.2, color=c_dlb, mec="#5a2400", label="SN 2021dlb ZTF g/r (ALeRCE)"),
+        Line2D([0], [0], marker="s", ls="--", lw=0.9, ms=5, mfc="white", mec="#555555", color="#666666", label="SN 2011fe g/V (Ni+23)"),
+        Line2D([0], [0], marker="o", ls="none", ms=5, mfc="white", mec="#6ba85a", label="SN 2018aoz UBVri (Ni+23)"),
+        Line2D([0], [0], marker="o", ls="none", ms=5, mfc="white", mec="#b5b5b5", label="SN 2018oh K2 / 2017cbv V (Ni+23)"),
+    ]
+    ax.legend(handles=handles, loc="lower right", ncol=1, fontsize=9.2, frameon=True, framealpha=0.93, edgecolor="#cccccc")
+
+    fig.tight_layout()
+    out_png = PLOTS / "headline_bmax_three_sne_2020_2026.png"
+    out_pdf = PLOTS / "headline_bmax_three_sne_2020_2026.pdf"
+    fig.savefig(out_png, dpi=300, bbox_inches="tight")
+    fig.savefig(out_pdf, bbox_inches="tight")
+    plt.close(fig)
+    print(f"Saved {out_png} and {out_pdf}")
+
+
+if __name__ == "__main__":
+    main()

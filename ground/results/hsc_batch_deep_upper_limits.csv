@@ -1,0 +1,6 @@
+iau_name,sn_id,filter,ut_date,mjd,rest_age_fl_d,pre_disc_d,exposures,n_tmpl,mag_lim5_ab,M_V_lim5,snr,notes
+SN 2022joj,2022joj,HSC-g,2022-05-01,59700.47,-1.8,6.6,2x60s,7,24.52,-11.19,0.84,Vetted pre-explosion non-detection
+SN 2022lxq,2022lxq,HSC-g,2022-05-30,59729.46,0.26,4.7,70s,2,23.38,-10.99,-37.7,Vetted non-detection (negative host residual)
+SN 2022lxq,2022lxq,HSC-g,2022-05-31,59730.45,1.23,3.7,70s,2,23.24,-11.14,-3.7,Vetted non-detection (night 2)
+SN 2023eqp,2023eqp,HSC-g,2023-03-25,60028.37,1.65,3.2,2x50s,3,23.22,-12.64,1.94,Vetted early non-detection
+SN 2023jdk,2023jdk,HSC-z,2023-05-14,60078.43,0.91,3.5,80s,4,22.71,-15.84,2.28,Vetted early non-detection
