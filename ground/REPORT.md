@@ -97,6 +97,8 @@ The final chart does not plot the detections before the estimated first light. T
 
 The final chart does not plot the purple "brighter pre-discovery / early detection" points. These points are bright near-misses. They are brighter than the M_V = -13 goal. This group also included the dust-reddened SN 2021jag. The tables keep these detections.
 
+Each multi-epoch supernova on the final chart has its own color and a dotted light-curve track across all available public telescopes (DECam, Subaru HSC, ZTF, and Pan-STARRS1/OAC; 41 individually colored supernovae). Marker shape shows the point type (star = strict or HSC early detection, downward triangle = 5-sigma upper limit, diamond = detection after age 2 days, circle = multi-telescope follow-up point). Supernovae that have only a single non-detection 5-sigma upper limit stay gray with no line (18 supernovae). The Ni et al. (2023) benchmark curves stay light neutral gray.
+
 ## SN 2021jag is a dust-reddened case
 
 SN 2021jag is a ZTF pre-discovery detection. It is about 2.0 days before the TNS discovery. The point is at MJD 59313.22 in the zr band. The signal-to-noise is 5.67. The observed r magnitude is 20.49. The observed M_V is -12.34. The redshift is 0.0084, which is about 36 Mpc.
