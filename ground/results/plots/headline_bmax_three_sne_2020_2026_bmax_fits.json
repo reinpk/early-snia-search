@@ -17,7 +17,8 @@
       -15.22,
       -16.05,
       -16.57
-    ]
+    ],
+    "kind": "early_detection"
   },
   "SN 2021sve": {
     "name": "SN 2021sve",
@@ -38,7 +39,8 @@
     "hsc_abs_mags": [
       -13.52,
       -14.05
-    ]
+    ],
+    "kind": "early_detection"
   },
   "SN 2021dlb": {
     "name": "SN 2021dlb",
@@ -57,6 +59,134 @@
     ],
     "hsc_abs_mags": [
       -13.72
+    ],
+    "kind": "early_detection"
+  },
+  "SN 2022joj": {
+    "kind": "deep_upper_limit_target",
+    "anchor_method": "SALT2 (sncosmo) B-max fit to public ZTF g/r detections (ALeRCE), same procedure as the detections",
+    "ztf_oid": "ZTF22aajijjf",
+    "n_ztf_points": 37,
+    "mjd_bmax": 59722.44432253221,
+    "mjd_bmax_err": 0.11115706095859533,
+    "salt2_t0": 59723.27432253221,
+    "x1": -0.4414556586759779,
+    "c": -0.05872403738389642,
+    "chi2": 121.39376688975881,
+    "ndof": 33,
+    "z": 0.03,
+    "dm": 35.59360604664016,
+    "catalog_t_fl_mjd": 59702.29799999999,
+    "limits": [
+      {
+        "filter": "HSC-g",
+        "ut_date": "2022-05-01",
+        "mjd": 59700.47,
+        "rest_age_fl_d": -1.8,
+        "phase_bmax_rest_d": -21.33,
+        "phase_bmax_err_d": 0.11,
+        "mag_lim5_ab": 24.52,
+        "band_abs_lim5": -11.18,
+        "M_V_lim5": -11.19
+      }
+    ]
+  },
+  "SN 2022lxq": {
+    "kind": "deep_upper_limit_target",
+    "anchor_method": "SALT2 (sncosmo) B-max fit to public ZTF g/r detections (ALeRCE), same procedure as the detections",
+    "ztf_oid": "ZTF22aamtomc",
+    "n_ztf_points": 28,
+    "mjd_bmax": 59750.85756079654,
+    "mjd_bmax_err": 0.07192027134776949,
+    "salt2_t0": 59751.63756079654,
+    "x1": -0.1858119381754898,
+    "c": -0.02596037036856726,
+    "chi2": 26.120481074934208,
+    "ndof": 24,
+    "z": 0.017,
+    "dm": 34.339110782440166,
+    "catalog_t_fl_mjd": 59729.203,
+    "limits": [
+      {
+        "filter": "HSC-g",
+        "ut_date": "2022-05-30",
+        "mjd": 59729.46,
+        "rest_age_fl_d": 0.26,
+        "phase_bmax_rest_d": -21.04,
+        "phase_bmax_err_d": 0.07,
+        "mag_lim5_ab": 23.38,
+        "band_abs_lim5": -10.98,
+        "M_V_lim5": -10.99
+      },
+      {
+        "filter": "HSC-g",
+        "ut_date": "2022-05-31",
+        "mjd": 59730.45,
+        "rest_age_fl_d": 1.23,
+        "phase_bmax_rest_d": -20.07,
+        "phase_bmax_err_d": 0.07,
+        "mag_lim5_ab": 23.24,
+        "band_abs_lim5": -11.12,
+        "M_V_lim5": -11.14
+      }
+    ]
+  },
+  "SN 2023eqp": {
+    "kind": "deep_upper_limit_target",
+    "anchor_method": "SALT2 (sncosmo) B-max fit to public ZTF g/r detections (ALeRCE), same procedure as the detections",
+    "ztf_oid": "ZTF23aaeaptm",
+    "n_ztf_points": 13,
+    "mjd_bmax": 60045.73829567487,
+    "mjd_bmax_err": 1.266090276025352,
+    "salt2_t0": 60046.94829567487,
+    "x1": 1.3332639300570874,
+    "c": 0.5492522026852712,
+    "chi2": 1.4562937969844358,
+    "ndof": 9,
+    "z": 0.0332,
+    "dm": 35.81883096626626,
+    "catalog_t_fl_mjd": 60026.658,
+    "limits": [
+      {
+        "filter": "HSC-g",
+        "ut_date": "2023-03-25",
+        "mjd": 60028.37,
+        "rest_age_fl_d": 1.65,
+        "phase_bmax_rest_d": -16.81,
+        "phase_bmax_err_d": 1.23,
+        "mag_lim5_ab": 23.22,
+        "band_abs_lim5": -12.63,
+        "M_V_lim5": -12.64
+      }
+    ]
+  },
+  "SN 2023jdk": {
+    "kind": "deep_upper_limit_target",
+    "anchor_method": "SALT2 (sncosmo) B-max fit to public ZTF g/r detections (ALeRCE), same procedure as the detections",
+    "ztf_oid": "ZTF23aakprat",
+    "n_ztf_points": 55,
+    "mjd_bmax": 60095.56683887786,
+    "mjd_bmax_err": 0.2474302091395657,
+    "salt2_t0": 60097.586838877854,
+    "x1": 0.9957560691339421,
+    "c": -0.06690623229990614,
+    "chi2": 13.176010246983408,
+    "ndof": 51,
+    "z": 0.1244,
+    "dm": 38.82423296106091,
+    "catalog_t_fl_mjd": 60077.405,
+    "limits": [
+      {
+        "filter": "HSC-z",
+        "ut_date": "2023-05-14",
+        "mjd": 60078.43,
+        "rest_age_fl_d": 0.91,
+        "phase_bmax_rest_d": -15.24,
+        "phase_bmax_err_d": 0.22,
+        "mag_lim5_ab": 22.71,
+        "band_abs_lim5": -16.13,
+        "M_V_lim5": -15.84
+      }
     ]
   }
 }

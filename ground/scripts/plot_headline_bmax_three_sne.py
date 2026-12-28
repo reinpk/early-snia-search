@@ -3,6 +3,11 @@
 early Type Ia supernovae (SN 2023agm, SN 2021sve, SN 2021dlb) alongside Ni et al.
 (2023) benchmark early light curves (SN 2018aoz, SN 2011fe, SN 2018oh, SN 2017cbv).
 
+Also shows the four deep HSC upper-limit (non-detection) targets SN 2022joj,
+SN 2022lxq (two nights), SN 2023eqp, and SN 2023jdk as downward-triangle 5-sigma
+upper limits. Their B-band maxima come from the same SALT2 procedure, fitted by
+scripts/fit_bmax_upper_limit_targets.py (results/plots/upper_limit_targets_bmax_fits.json).
+
 Fits SALT2 (sncosmo) B-band maximum to ZTF g/r photometry for all three SNe so
 all three share a uniform, physical rest-frame phase axis (days since B-max).
 """
@@ -95,6 +100,48 @@ def fit_salt2_bmax(df_ztf, z, mjd_min, mjd_max, name):
     print(f"[{name}] SALT2 B-max = MJD {mjd_bmax:.2f} +/- {bmax_err:.2f} (n={len(sel)}, x1={salt['x1']:.2f}, c={salt['c']:.2f}, chi2/ndof={chi2_red:.2f})")
     return info
 
+# Schlafly & Finkbeiner (2011) R_V = 3.1 coefficients and early band-to-V offsets,
+# identical to scripts/run_hsc_batch_photometry.py.
+EXT_COEFF = {"HSC-g": 3.237, "HSC-r2": 2.176, "HSC-z": 1.217}
+BAND_TO_V = {"HSC-g": -0.01, "HSC-r2": -0.01, "HSC-z": +0.30}
+
+UL_STYLE = {
+    "2022joj": dict(color="#1b7837", label="SN 2022joj HSC-g"),
+    "2022lxq": dict(color="#6a3d9a", label="SN 2022lxq HSC-g (2 nights)"),
+    "2023eqp": dict(color="#8c510a", label="SN 2023eqp HSC-g"),
+    "2023jdk": dict(color="#111111", label="SN 2023jdk HSC-z"),
+}
+
+
+def load_upper_limits():
+    """Vetted 5-sigma stacked limits, placed on the SALT2 B-max phase axis."""
+    lim = pd.read_csv(RES / "hsc_batch_deep_upper_limits.csv")
+    fits = json.loads((PLOTS / "upper_limit_targets_bmax_fits.json").read_text())
+    cat = pd.read_csv(RES / "hsc_matches.csv").set_index("sn_id")
+    rows = []
+    for _, r in lim.iterrows():
+        f = fits[r["iau_name"]]
+        z = float(f["z"])
+        c = cat.loc[r["sn_id"]]
+        dm, ebv = float(c["dist_mod"]), float(c["av_mw"]) / 3.1
+        filt = r["filter"]
+        band_abs_lim = float(r["mag_lim5_ab"]) - dm - EXT_COEFF[filt] * ebv
+        rows.append({
+            "iau_name": r["iau_name"], "sn_id": r["sn_id"], "filter": filt,
+            "ut_date": r["ut_date"], "mjd": float(r["mjd"]),
+            "rest_age_fl_d": float(r["rest_age_fl_d"]),
+            "catalog_t_fl_mjd": float(c["est_t_fl_mjd"]),
+            "z": z, "dm": dm, "ebv_mw": ebv,
+            "mjd_bmax": float(f["mjd_bmax"]), "mjd_bmax_err": float(f["mjd_bmax_err"]),
+            "phase_bmax_rest_d": (float(r["mjd"]) - float(f["mjd_bmax"])) / (1.0 + z),
+            "phase_bmax_err_d": float(f["mjd_bmax_err"]) / (1.0 + z),
+            "mag_lim5_ab": float(r["mag_lim5_ab"]),
+            "band_abs_lim5": band_abs_lim,
+            "M_V_lim5": float(r["M_V_lim5"]),
+            "n_tmpl": int(r["n_tmpl"]), "exposures": r["exposures"],
+        })
+    return pd.DataFrame(rows), fits
+
 
 def main():
     # 1. Load SN 2023agm (already fitted & assembled)
@@ -152,7 +199,38 @@ def main():
             "hsc_abs_mags": [round(float(x), 2) for x in dlb_hsc["abs_mag"]],
         },
     }
+    ul, ul_fits = load_upper_limits()
+    for name, f in ul_fits.items():
+        sub = ul[ul["iau_name"] == name]
+        fits_all[name] = {
+            "kind": "deep_upper_limit_target",
+            "anchor_method": "SALT2 (sncosmo) B-max fit to public ZTF g/r detections (ALeRCE), same procedure as the detections",
+            "ztf_oid": f["ztf_oid"],
+            "n_ztf_points": f["n_ztf_points"],
+            "mjd_bmax": f["mjd_bmax"], "mjd_bmax_err": f["mjd_bmax_err"],
+            "salt2_t0": f["salt2_t0"], "x1": f["x1"], "c": f["c"],
+            "chi2": f["chi2"], "ndof": f["ndof"],
+            "z": f["z"], "dm": float(sub["dm"].iloc[0]),
+            "catalog_t_fl_mjd": float(sub["catalog_t_fl_mjd"].iloc[0]),
+            "limits": [
+                {
+                    "filter": x["filter"], "ut_date": x["ut_date"], "mjd": round(x["mjd"], 3),
+                    "rest_age_fl_d": round(x["rest_age_fl_d"], 2),
+                    "phase_bmax_rest_d": round(x["phase_bmax_rest_d"], 2),
+                    "phase_bmax_err_d": round(x["phase_bmax_err_d"], 2),
+                    "mag_lim5_ab": round(x["mag_lim5_ab"], 2),
+                    "band_abs_lim5": round(x["band_abs_lim5"], 2),
+                    "M_V_lim5": round(x["M_V_lim5"], 2),
+                }
+                for _, x in sub.iterrows()
+            ],
+        }
+    for k in ("SN 2023agm", "SN 2021sve", "SN 2021dlb"):
+        fits_all[k].setdefault("kind", "early_detection")
     (PLOTS / "headline_bmax_three_sne_2020_2026_bmax_fits.json").write_text(json.dumps(fits_all, indent=2) + "\n")
+    for _, x in ul.iterrows():
+        print(f"  {x['iau_name']} {x['filter']} {x['ut_date']}: phase_bmax={x['phase_bmax_rest_d']:.2f} d, "
+              f"M_V > {x['M_V_lim5']:.2f}, band abs > {x['band_abs_lim5']:.2f}")
 
     # 3. Load cleaned Ni et al. (2023) digitized comparison curves
     main_comp = pd.read_csv(DIG / "ni2023_digitized_main_clean.csv")
@@ -248,18 +326,61 @@ def main():
     )
     ax.annotate(
         f"SN 2021dlb (HSC-r2)\n{dlb_x0:.1f} d, M = {dlb_y0:.2f} (50-sigma)",
-        xy=(dlb_x0, dlb_y0), xytext=(-19.6, -11.5),
+        xy=(dlb_x0, dlb_y0), xytext=(-23.3, -12.75),
         fontsize=9.5, fontweight="bold", color="#a64300",
         bbox=dict(boxstyle="round,pad=0.3", fc="white", ec=c_dlb, alpha=0.92),
         arrowprops=dict(arrowstyle="->", color=c_dlb, lw=1.2, connectionstyle="arc3,rad=-0.18"),
         zorder=12,
     )
 
-    ax.set_xlim(-20.0, 15.0)
+    # Four deep upper-limit targets: downward triangles at the 5-sigma M_V limit.
+    # No connecting lines: these are non-detections.
+    for sn, st in UL_STYLE.items():
+        sub = ul[ul["sn_id"] == sn]
+        ax.plot(sub["phase_bmax_rest_d"], sub["M_V_lim5"], ls="none", marker="v", ms=11,
+                mfc=st["color"], mec="black", mew=0.9, zorder=8)
+        for _, x in sub.iterrows():
+            ax.annotate("", xy=(x["phase_bmax_rest_d"], x["M_V_lim5"] + 0.62),
+                        xytext=(x["phase_bmax_rest_d"], x["M_V_lim5"] + 0.05),
+                        arrowprops=dict(arrowstyle="-|>", color=st["color"], lw=1.4,
+                                        mutation_scale=11), zorder=8)
+
+    def ul_row(sn, i=0):
+        return ul[ul["sn_id"] == sn].iloc[i]
+
+    joj = ul_row("2022joj")
+    lxq0, lxq1 = ul_row("2022lxq", 0), ul_row("2022lxq", 1)
+    eqp = ul_row("2023eqp")
+    jdk = ul_row("2023jdk")
+    box = lambda col: dict(boxstyle="round,pad=0.28", fc="white", ec=col, alpha=0.92)
+    arr = lambda col: dict(arrowstyle="->", color=col, lw=1.1)
+    ax.annotate(
+        f"SN 2022joj (HSC-g)\n{joj['phase_bmax_rest_d']:.1f} d, $M_V$ > {joj['M_V_lim5']:.2f}",
+        xy=(joj["phase_bmax_rest_d"], joj["M_V_lim5"]), xytext=(-23.45, -10.55),
+        fontsize=8.8, fontweight="bold", color=UL_STYLE["2022joj"]["color"],
+        bbox=box(UL_STYLE["2022joj"]["color"]), arrowprops=arr(UL_STYLE["2022joj"]["color"]), zorder=12)
+    ax.annotate(
+        f"SN 2022lxq (HSC-g, 2 nights)\n{lxq0['phase_bmax_rest_d']:.1f} d, $M_V$ > {lxq0['M_V_lim5']:.2f}"
+        f"\n{lxq1['phase_bmax_rest_d']:.1f} d, $M_V$ > {lxq1['M_V_lim5']:.2f}",
+        xy=(lxq1["phase_bmax_rest_d"], lxq1["M_V_lim5"]), xytext=(-16.3, -9.95),
+        fontsize=8.8, fontweight="bold", color=UL_STYLE["2022lxq"]["color"],
+        bbox=box(UL_STYLE["2022lxq"]["color"]), arrowprops=arr(UL_STYLE["2022lxq"]["color"]), zorder=12)
+    ax.annotate(
+        f"SN 2023eqp (HSC-g)\n{eqp['phase_bmax_rest_d']:.1f} d, $M_V$ > {eqp['M_V_lim5']:.2f}",
+        xy=(eqp["phase_bmax_rest_d"], eqp["M_V_lim5"] + 0.62), xytext=(-14.3, -11.35),
+        fontsize=8.8, fontweight="bold", color=UL_STYLE["2023eqp"]["color"],
+        bbox=box(UL_STYLE["2023eqp"]["color"]), arrowprops=arr(UL_STYLE["2023eqp"]["color"]), zorder=12)
+    ax.annotate(
+        f"SN 2023jdk (HSC-z)\n{jdk['phase_bmax_rest_d']:.1f} d, $M_V$ > {jdk['M_V_lim5']:.2f}",
+        xy=(jdk["phase_bmax_rest_d"], jdk["M_V_lim5"]), xytext=(-10.6, -16.75),
+        fontsize=8.8, fontweight="bold", color="#111111",
+        bbox=box("#111111"), arrowprops=arr("#111111"), zorder=12)
+
+    ax.set_xlim(-23.8, 15.0)
     ax.set_ylim(-9.8, -19.85)
     ax.set_xlabel("Rest-frame days since $B$-band maximum (SALT2)", fontsize=13.5)
     ax.set_ylabel("AB absolute magnitude (MW extinction corrected)", fontsize=13.5)
-    ax.set_title("2020-2026 Subaru HSC Unreported Early Type Ia Detections vs. Benchmark Early Light Curves",
+    ax.set_title("2020-2026 Subaru HSC Early Type Ia Detections and Deep Upper Limits vs. Benchmark Early Light Curves",
                  fontsize=13.5, fontweight="bold", pad=10)
 
     # Right y-axis: Flux at 10 pc
@@ -281,8 +402,12 @@ def main():
         Line2D([0], [0], marker="s", ls="--", lw=0.9, ms=5, mfc="white", mec="#555555", color="#666666", label="SN 2011fe g/V (Ni+23)"),
         Line2D([0], [0], marker="o", ls="none", ms=5, mfc="white", mec="#6ba85a", label="SN 2018aoz UBVri (Ni+23)"),
         Line2D([0], [0], marker="o", ls="none", ms=5, mfc="white", mec="#b5b5b5", label="SN 2018oh K2 / 2017cbv V (Ni+23)"),
+    ] + [
+        Line2D([0], [0], marker="v", ls="none", ms=9, mfc=st["color"], mec="black", mew=0.8,
+               label=st["label"] + " 5-sigma upper limit")
+        for st in UL_STYLE.values()
     ]
-    ax.legend(handles=handles, loc="lower right", ncol=1, fontsize=9.2, frameon=True, framealpha=0.93, edgecolor="#cccccc")
+    ax.legend(handles=handles, loc="lower right", ncol=1, fontsize=8.8, frameon=True, framealpha=0.93, edgecolor="#cccccc")
 
     fig.tight_layout()
     out_png = PLOTS / "headline_bmax_three_sne_2020_2026.png"
