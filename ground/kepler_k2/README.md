@@ -109,32 +109,68 @@ SN 2017iws, SN 2018ha, and SN 2018nt show no SN detection.
 
 ## B-band maximum chart of the seven K2 rises
 
-`plot_k2_seven_rises_bmax.py` plots the 6-hour 3x3 K2 curves of the seven Type Ia supernovae with a covered rise.
+`plot_k2_seven_rises_bmax.py` plots the 6-hour K2 curves of the seven Type Ia supernovae with a covered rise.
 
-- `k2_seven_rises_bmax.png`: full chart, rest-frame -29.5 to +15 d from B-band maximum.
+- `k2_seven_rises_bmax.png`: full chart, rest-frame -22 to +15 d from B-band maximum.
 - `k2_seven_rises_bmax_zoom_m20_m13.png`: early-rise zoom, rest-frame -20 to -13 d.
-- `k2_seven_rises_bmax_summary.csv`: t_Bmax, source, earliest detection, and peak M_V.
+- `k2_seven_rises_bmax_summary.csv`: t_Bmax, light-curve source, host baseline, host/SN ratio, roll-reversal notes, earliest detection, and peak M_V.
 - `k2_seven_rises_bmax_points.csv`: plotted 6-hour bins.
 
 The x-axis is rest-frame days from B-band maximum. The y-axis is M_V, with Kp treated as approximate V.
 Solid lines and circles are the published K2 curves (SN 2018oh, SN 2018agk). Dashed lines and squares are the newly extracted curves.
 Downward triangles are 5-sigma upper limits for 6-hour bins before the rise.
 A detection is a 6-hour bin at or after the rise start with flux >= 3 sigma.
-K2 roll-dropout bins are omitted. A dropout is a local dip below 75% of the neighboring detections.
 
-B-band maximum:
+### Published curves
+
+- SN 2018oh: Dimitriadis et al. 2019, ApJL 870, L1. Machine-readable table: VizieR J/ApJ/870/L1, table2, "SN 2018oh K2 photometry". The table gives apparent Kepler magnitudes. Rows marked `<` are 3-sigma upper limits. Magnitudes are converted to flux with Kp zero point 25.3. The 30-min samples are binned to 6-hour medians. Distance modulus 33.575 and Milky Way A_V 0.133 come from `kepler_k2_snia_crossmatch.csv`.
+- SN 2018agk: Wang et al. 2021, ApJ 923, 167. Machine-readable table: VizieR J/ApJ/923/167, fig2, "K2 light curve of SN 2018agk". The table gives net counts, which include the host galaxy. The time column is BKJD, so MJD = BKJD + 54832.5. The pre-explosion median baseline, 9058 e-/s, is subtracted. Wang et al. calibrate counts to AB magnitudes with zp = 25.219 +/- 0.045. The 30-min samples are binned to 6-hour medians. Distance modulus 35.287 and Milky Way A_V 0.104 come from `kepler_k2_snia_crossmatch.csv`.
+
+The arXiv identifiers 1810.07201, 1810.07202, and 2109.10912 are not these papers. The papers used here are arXiv:1811.10061 (Dimitriadis et al. 2019), arXiv:1811.10056 (Shappee et al. 2019), and arXiv:2108.13607 (Wang et al. 2021).
+
+### Cleaner roll model for the five newly extracted curves
+
+The earlier model used a 3x3 aperture and a cubic roll fit trained only on the pre-discovery baseline. That fit was extrapolated across mid-campaign roll reversals. For KSN2015a this produced a fake ramp from about -28 to -18 d, a sharp dip near -13 d, and a sawtooth near peak.
+
+The new reduction is in `/workspace/early-snia-ground/kepler_k2/joint_roll/` (`reduce_five.py`, `build_k2_seven_rises.py`). It is not stored in this git repository because the working Target Pixel Files stay outside the repository.
+
+Steps:
+
+1. Use a large aperture so that roll motion does not move the source out of the aperture. KSN2015a and SN 2017jc use 7x7 with local background subtraction. SN 2018alh and SN 2017flo use 5x5 with local background subtraction. SN 2017hbf uses all collected pixels of its 7x7 stamp, because the source is near the stamp edge.
+2. Remove bad-quality cadences, non-finite pointing, |dx| or |dy| > 5 pixels, and pointing jumps larger than 0.25 pixel.
+3. Fit a moving window of +/- 1.0 day across the full campaign. In each window the model is a quadratic in time plus a 2nd-order polynomial in dx and dy. The roll term is subtracted relative to its median in that window. The fit uses iterative 4-sigma clipping.
+4. Because each window is local, the roll coefficients are set on both sides of a roll reversal. The model does not extrapolate a pre-discovery fit across the reversal. This is a local joint fit, not one global design matrix for the whole campaign.
+5. Subtract a linear baseline fit only on the pre-rise window, to remove slow host-baseline drift.
+6. Bin to 6-hour medians and convert to M_V with the catalog distance modulus and Milky Way A_V.
+
+KSN2015a check against ATel 7664: DECam discovery on MJD 57176, i = 18.49 +/- 0.02, gives M about -17.48. The new K2 curve gives M_V about -17.47 to -17.67 at that epoch.
+
+### Host-galaxy flux and caveats
+
+Host flux is the pre-rise baseline in the extraction aperture. The host/SN ratio is that baseline divided by the SN peak flux above the host.
+Within-bin scatter is the median 6-hour bin error, in e-/s.
+
+| SN | Aperture | Host baseline (e-/s) | SN peak (e-/s) | Host/SN | Roll reversal | Within-bin scatter before / after (e-/s) | Caveat |
+|---|---|---|---|---|---|---|---|
+| KSN2015a | 7x7 | 20859 | 1429 | 14.6 | MJD 57177, during the rise | 7.5 / 8.9 | Bright host. Residual dip of about 0.2 mag near the reversal. Slow pre-rise drift removed with a linear trend. |
+| SN 2017hbf | all collected stamp pixels | 8164 | 744 | 11.0 | MJD 58041, after peak | 4.7 / 4.5 | Source near the stamp edge. No background pixels remain, so the baseline includes sky. |
+| SN 2018alh | 5x5 | 5109 | 478 | 10.7 | no strong reversal | 3.0 overall | Pointing offsets stay within about 0.1 pixel. The 99% peak plateau spans about 2.3 d, so t_Bmax is uncertain by about 1 d. |
+| SN 2017flo | 5x5 | 1957 | 380 | 5.2 | MJD 57957, near peak | 6.2 / 6.8 | The rise stays smooth across the reversal. |
+| SN 2017jc | 7x7 | 2620 | 726 | 3.6 | MJD 57783, after peak | 5.7 / 6.8 | A data gap follows the reversal. Within-bin scatter is larger after the reversal. |
+
+### B-band maximum
 
 | SN | t_Bmax (MJD) | Source |
 |---|---|---|
 | SN 2018oh | 58162.7 | Li et al. 2019; Shappee et al. 2019 |
 | SN 2018agk | 58204.178 | Wang et al. 2021, SALT2 |
-| KSN2015a | 57190.49 | K2 peak + offset 0.0 d |
-| SN 2017hbf | 58030.39 | K2 peak + offset 0.0 d |
-| SN 2018alh | 58209.95 | K2 peak + offset 0.0 d |
-| SN 2017flo | 57956.86 | K2 peak + offset 0.0 d |
-| SN 2017jc | 57768.11 | K2 peak + offset 0.0 d |
+| KSN2015a | 57185.992 | K2 peak + offset 0.0 d |
+| SN 2017hbf | 58027.075 | K2 peak + offset 0.0 d |
+| SN 2018alh | 58210.805 | K2 peak + offset 0.0 d |
+| SN 2017flo | 57957.525 | K2 peak + offset 0.0 d |
+| SN 2017jc | 57768.835 | K2 peak + offset 0.0 d |
 
 For the five newly extracted curves, no published B-band maximum was found.
-The K2 peak is the centroid of the bins within 1% of the smoothed 3x3 6-hour peak.
+The K2 peak is the centroid of the bins within 1% of the smoothed 6-hour peak.
 On the two published supernovae, t_Bmax - t_K2peak is -0.06 d (SN 2018oh) and +0.02 d (SN 2018agk).
 The adopted Kp-to-B offset is therefore 0.0 d.
