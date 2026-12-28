@@ -81,6 +81,10 @@ The final chart shows only 5-sigma upper limits that are fainter than M_V = -13.
 
 The final chart does not plot proxy-phased points of the non-strict detection classes. These classes are the brighter pre-discovery or early detections, the early-bright near-misses, the detections before first light, and the detections after age 2 days. The chart keeps the strict early detections even when they use the proxy B-max. SN 2013bz uses the proxy and stays on the chart. The chart also keeps the named reference supernovae and the Ni et al. (2023) benchmark curves.
 
+The final chart does not plot the detections before the estimated first light. These were the blue squares. The tables keep these detections.
+
+Plotted overlay points on the full-range chart, inside the x-range: 5 strict early detections, 27 brighter pre-discovery or early detections, 5 detections after age 2 days, and 48 five-sigma upper limits. The chart also shows 4 labeled deep HSC limits: SN 2022joj, SN 2022lxq on 2 nights, and SN 2023eqp. The zoom from -20 to -13 days shows 5 strict early detections, 18 brighter pre-discovery or early detections, 4 detections after age 2 days, and 32 five-sigma upper limits, plus the labeled SN 2023eqp limit.
+
 - Full range: `results/plots/headline_bmax_three_sne_2020_2026.png` and `.pdf`
 - Zoom from rest-frame -20 to -13 days: `results/plots/headline_bmax_three_sne_2020_2026_zoom_m20_m13.png` and `.pdf`
 

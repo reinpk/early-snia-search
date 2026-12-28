@@ -430,7 +430,10 @@ def main():
         drop_proxy = nonstrict & is_proxy
         print("dropped shallow upper limits", int(drop_shallow_ul.sum()),
               "| dropped proxy non-strict detections", int(drop_proxy.sum()))
-        pts = pts[~(drop_shallow_ul | drop_proxy)].copy()
+        # 3. Drop every detection before estimated first light (the blue squares), Peter 2026-12-28.
+        drop_pre_tfl = pts["kind"] == "pre_tfl_detection"
+        print("dropped detections before estimated first light", int((drop_pre_tfl & ~(drop_shallow_ul | drop_proxy)).sum()))
+        pts = pts[~(drop_shallow_ul | drop_proxy | drop_pre_tfl)].copy()
         styles = {
             "strict": dict(marker="*", s=160, c="#e31a1c", label="Strict early detection (age < 2 d, M_V > -13)"),
             "near_miss": dict(marker="o", s=42, c="#ff7f00", label="Near-miss early detection (age < 2 d, M_V near -13)"),
