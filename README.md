@@ -13,7 +13,7 @@ Complete space- and ground-based archival search for previously unreported Type 
 | **TESS FFIs** (Sectors 1–111) | 2018–2026 | $z \le 0.015$ ($\lesssim 65$ Mpc) | 233 | 23 (27 pairs) | 15 early-window pairs | **0** | Pipeline check `SN 2023bee` recovered; `SN 2023hym` (Type Iax) borderline at 4.6$\sigma$ ($M_V = -13.18$ / $-12.83$); `SN 2026ayz` has a 7.28 d hard FFI timestamp gap. |
 | **ZTF** (IRSA IBE) | 2020–2026 | $d \le 80$ Mpc | 342 | 157 (126 sub-12h) | 19 verified-$z$ | **2** | **`SN 2021qvv`** (Ia-91bg, 6.83$\sigma$, $M_V = -11.89$, age 0.05 d, 2.02 d pre-ATLAS); **`SN 2026afco`** (normal Ia, 3.34$\sigma$, $M_V = -12.81$, age 1.81 d, 2.28 d pre-GOTO); `SN 2022hrs` pipeline check (0.14–0.25 d); dusty `SN 2021jag`. |
 | **DECam** (NOIRLab) | 2020–2026 | $d \le 300$ Mpc | 5,259 | 199 (133 sub-12h) | 11 verified-$z$ | **0** (+2 hints) | **`SN 2025mbz`** (age 0.86 d, 9.20$\sigma$, $M_V = -13.90$, 3.86 d pre-GOTO + 2.94$\sigma$ `g+i` hint 24 h earlier at $M_V = -12.30$); **`SN 2022dmf`** (5.95 d pre-ATLAS, $M_V = -15.84$, limit $M_V > -10.79$); **`SN 2021aabw`** (3.2 d pre-ATLAS + 2.53$\sigma$ hint). |
-| **Subaru HSC** (SMOKA) | 2020–2026 | $d \le 600$ Mpc | 9,264 | 38 (28 sub-12h) | Metadata complete | *Account needed* | **`SN 2023agm`** (rank #2 overall, 282.7 Mpc): 81 `HSC-r2` frames across Jan 14–17, 2023 (stacked $M \approx -11.71$) overlapping expected first light; raw FITS require a registered SMOKA account. |
+| **Subaru HSC** (SMOKA) | 2020–2026 | $d \le 600$ Mpc | 9,264 | 38 (28 sub-12h) | **1 verified-$z$** | **0** (1 new `< 2 d`) | **`SN 2023agm`** (rank #2 overall, 282.7 Mpc): unreported 4-night `HSC-r2` pre-discovery rise 6.12–9.12 d pre-TNS ($r = 22.96, M_V = -14.34$, 10.5$\sigma$, age 1.38 d on Jan 14, rising to 107.8–400.8$\sigma$ on Jan 15–17; $t^2$ $t_{\rm fl} =$ MJD 59957.04 $\pm$ 0.09). |
 
 ### Key New Unreported Detections & Empirical Bootstrap Vetting
 
@@ -22,6 +22,7 @@ Complete space- and ground-based archival search for previously unreported Type 
 | **SN 2021qvv** | ZTF | Ia-91bg | 15.3 | 59386.23 `zi` | 0.05 | -11.89 | 6.83$\sigma$ | 0.0142 | 0.0036 | Unreported (2.02 d pre-ATLAS) |
 | **SN 2021qvv** | ZTF | Ia-91bg | 15.3 | 59387.28 `zg` | 1.10 | -12.88 | 4.72$\sigma$ (6.53$\sigma$ 2h stack) | <0.0071 | 0.0039 | Unreported (1.0 d pre-ATLAS) |
 | **SN 2026afco** | ZTF | Ia | 60.2 | 61321.43 `zi` | 1.81 | -12.81 | 3.34$\sigma$ | 0.0142 | 0.00089 | Unreported (2.28 d pre-GOTO; peak $g-r=+0.06$) |
+| **SN 2023agm** | **Subaru HSC** | **Ia** | **282.7** | **59958.51 `HSC-r2`** | **1.38** | **-14.34** | **10.5$\sigma$** | **0.000** | **0.0022** | **Unreported 4-night rise (9.12–6.12 d pre-TNS; Jan 15–17 at 108–401$\sigma$)** |
 | **SN 2025mbz** | DECam | Ia | 154.1 | 60817.21 `g+i` | -0.14 | -12.30 | 2.94$\sigma$ (hint) | 0.0169 | 0.0026 | Unreported sub-threshold hint (4.86 d pre-GOTO) |
 | **SN 2025mbz** | DECam | Ia | 154.1 | 60818.21 `g` / `i` | 0.86 | -13.90 / -13.10 | 9.20$\sigma$ / 5.21$\sigma$ | <0.0085 | <0.0085 | Unreported (3.86 d pre-GOTO) |
 | **SN 2022dmf** | DECam | Ia | 131.4 | 59631.35 `g` / `i` | 1.06 | -15.84 / -14.51 | 18.9$\sigma$ / 19.7$\sigma$ | — | — | Unreported (5.95 d pre-ATLAS; 24 h earlier $M_V > -10.79$) |
@@ -32,7 +33,7 @@ Complete space- and ground-based archival search for previously unreported Type 
 
 ```text
 early-snia-search/
-├── Early_SNIa_Sub12h_Search_2026.pdf   # Complete combined report with diagnostic figures
+├── Early_SNIa_Sub12h_Search_2026.pdf   # Complete combined report (11 pages incl. Appendix A)
 ├── README.md                           # This file
 ├── tess/                               # Space-based TESS FFI search (2018–2026, Sectors 1–111)
 │   ├── REPORT.md
@@ -45,52 +46,16 @@ early-snia-search/
     ├── REPORT.md
     ├── README.md
     ├── requirements.txt
-    ├── scripts/                        # Catalog builder, 3-archive cross-match, PSF diff photometry, bootstrap vetting
+    ├── scripts/                        # Catalog builder, 3-archive cross-match, ZTF/DECam/HSC PSF photometry & vetting
     └── results/
         ├── master_photometry_summary.csv
+        ├── hsc_2023agm_summary.csv
         ├── candidate_bootstrap_vetting.csv
         ├── priority_targets.csv
         ├── hsc_matches.csv
         ├── SN2021bzs_psf_match.csv
-        └── plots/                      # 9 publication-ready diagnostic figures
-```
-
-## Reproducing the Analyses
-
-### 1. TESS Full-Frame Image Pipeline (`tess/`)
-
-```bash
-cd tess
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-
-python src/build_catalog.py
-python src/crossmatch_tess.py
-python src/download_cutouts.py
-python src/run_photometry.py
-python src/analyze_2023hym.py
-python src/recover_2026ayz_gap.py
-python src/resolve_missing_redshifts.py
-```
-
-### 2. Ground-Based Pipeline (`ground/`)
-
-```bash
-cd ground
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-
-python scripts/build_catalog.py
-python scripts/crossmatch_ztf.py
-python scripts/download_decam_metadata.py
-python scripts/crossmatch_decam.py
-python scripts/crossmatch_hsc.py
-python scripts/rank_targets.py
-python scripts/run_ztf_photometry.py
-python scripts/run_decam_photometry.py
-python scripts/vet_candidates_bootstrap.py
-python scripts/vet_ztf_phase3_and_compile_master.py
-python scripts/generate_publication_plots.py
+        ├── lightcurves/                # Includes 2023agm_hsc_epochs.csv and 2023agm_hsc_stacked.csv
+        └── plots/                      # 10 publication-ready diagnostic figures (incl. SN_2023agm_hsc_diagnostic.png)
 ```
 
 ## Data Sources & Archive Caveats
@@ -99,5 +64,5 @@ python scripts/generate_publication_plots.py
 - **TESS:** MAST TESScut 41×41 pixel FFI cutouts (Sectors 1–111).
 - **ZTF:** IRSA Image Backbone Engine (IBE) public science cutouts.
 - **DECam:** NOIRLab Astro Data Archive public `instcal` exposures.
-- **Subaru HSC:** SMOKA `HSCsearch` metadata (public/anonymous). Raw HSC FITS downloads require a registered SMOKA account; requesting the January 2023 `NGC4258`/`NGC4220` frames for **SN 2023agm** is the highest-priority follow-up.
+- **Subaru HSC:** SMOKA `HSCsearch` metadata plus single-CCD FITS frames for **SN 2023agm** (program `o22226`, PI T. Murayama; 78 Jan 14–17, 2023 science CCDs + 25 2020 template CCDs; raw FITS excluded from git).
 - **Host-core subtraction:** Targets sitting directly on bright host nuclei (such as `SN 2021bzs`) require deep external templates and full-frame `HOTPANTS`/`ZOGY` PSF-matched subtraction.

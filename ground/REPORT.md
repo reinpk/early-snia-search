@@ -1,19 +1,20 @@
 # Early ground-based observations of Type Ia supernovae, 2020-2026
 
-Report finalized on 2026-12-27 (01:00 MT) with the complete 3-archive cross-match (ZTF, DECam, and Subaru HSC) for bundling with the companion 2018-2026 TESS analysis (`/workspace/early-snia-tess/REPORT.md`).
+Report updated on 2026-12-27 (19:25 MT) with completed Subaru HSC forced PSF difference photometry for SN 2023agm, bundled with the companion 2018-2026 TESS analysis (`/workspace/early-snia-tess/REPORT.md`).
 
 ## Executive summary
 
 This search looked for previously unknown ground-based observations of Type Ia supernovae at age < 2 days and fainter than absolute V magnitude -13 (M_V > -13). We searched public sub-12-hour archives from ZTF (d <= 80 Mpc), DECam (d <= 300 Mpc), and Subaru HSC (d <= 600 Mpc).
 
-We built a cleaned catalog of 9,264 spectroscopically confirmed Type Ia supernovae from December 2020 to December 2026. We completed forced PSF difference photometry and rolling time-bin stacking on 30 verified-redshift priority targets (19 ZTF and 11 DECam).
+We built a cleaned catalog of 9,264 spectroscopically confirmed Type Ia supernovae from December 2020 to December 2026. We completed forced PSF difference photometry and rolling time-bin stacking on 31 verified-redshift priority targets (19 ZTF, 11 DECam, and 1 Subaru HSC).
 
 - **Two new unreported ultra-early ZTF detections meet both cuts (age < 2 days and M_V > -13) without heavy host dust**:
   - **SN 2021qvv** (Ia-91bg-like, d = 15.3 Mpc, ZTF): Detected at MJD 59386.23 in `zi` at 6.83 sigma (i = 18.92, M_V = -11.89, fitted age 0.05 d, 2.02 d before ATLAS TNS discovery). One day later, stacked `zg` detects it at 6.53 sigma (M_V = -12.85). Empirical 140-aperture bootstrap gives p_pre = 0.0036 across 561 pre-explosion control trials. No paper reports this early epoch (Graur et al. 2023 studied late-time NIR only).
   - **SN 2026afco** (normal SN Ia, d = 60.2 Mpc, ZTF): Detected at MJD 61321.43 in `zi` at 3.34 sigma (i = 21.18, M_V = -12.81, fitted age 1.81 d, 2.28 d before GOTO TNS discovery). Same-night `zr` shows a 2.00 sigma signal (M_V = -11.97), and `zg`/`zr` rise to 4.68-5.50 sigma (M_V = -13.0) 24 hours later. Empirical bootstrap gives p_pre = 0.00089 across 1,120 pre-explosion trials. Peak color is g - r = +0.06, which rules out heavy host dust. No paper exists for this late-2026 supernova.
 - **One normal Type Ia shows a strong ultra-early multi-band ZTF detection at age 0.14-0.25 days**:
   - **SN 2022hrs** (normal SN Ia in NGC 4647, d = 16.8 Mpc, ZTF): Detected 3.3 to 3.4 days before Itagaki's TNS discovery on MJD 59682.21-59682.32 in `zg` (3.19 sigma, M_V = -10.83), `zi` (5.49 sigma, M_V = -11.39), and `zr` (14.94 sigma, M_V = -12.21). Empirical bootstrap gives p_pre < 0.0018. SN 2022hrs is a well-studied nearby supernova (2023RNAAS...7..230), and this epoch serves as a strong pipeline verification.
-- **Four additional strong unreported pre-discovery detections sit near or just brighter than M_V = -13**:
+- **Five additional strong unreported pre-discovery detections sit near or brighter than M_V = -13**:
+  - **SN 2023agm** (`ZTF23aaaypty`, normal SN Ia, d = 282.7 Mpc, DM = 37.26, Subaru HSC-r2): Detected across all four consecutive nights from 2023-01-14 to 2023-01-17 (6.12 to 9.12 days before ATLAS TNS discovery). Forced PSF difference photometry against an 18-frame 2020 HSC-r2 template measures a clean power-law rise: `r = 22.96` (`M_V = -14.34`, 10.5 sigma) on Jan 14 (4 x 5 s), `r = 22.06` (`M_V = -15.23`, 107.8 sigma) on Jan 15 (27 x 60 s), `r = 21.24` (`M_V = -16.06`, 215.4 sigma) on Jan 16 (4 x 60 s), and `r = 20.71` (`M_V = -16.58`, 400.8 sigma) on Jan 17 (4 x 60 s). A `t^2` fireball fit gives first light at `MJD 59957.04 +/- 0.09` (`2023-01-13.04 UT`; Jan 12 at 5:58 PM MT). The Jan 14 epoch is at rest-frame age `1.38 +/- 0.09 d` (passing `age < 2 d`, though brighter than `M_V = -13`). Empirical 2020 leave-one-out vetting gives `p_ctrl = 0.000` (0/96 blank apertures) and `p_pre = 0.0022` on Jan 14 (`p_pre < 0.0011` on Jan 15–17). No paper or TNS report mentions these HSC observations.
   - **SN 2025mbz** (normal SN Ia, d = 154.1 Mpc, DECam): Detected 3.86 days before GOTO TNS discovery at age 0.86 d in `g` (9.20 sigma, M_V = -13.90) and `i` (5.21 sigma, M_V = -13.10). Twenty-four hours earlier (MJD 60817.21), combined `g+i` forced photometry shows a 2.94 sigma sub-threshold hint at M_V = -12.30 (117-aperture same-frame p = 0.0169, 10,000-trial pre-explosion bootstrap p = 0.0026). No paper reports SN 2025mbz.
   - **SN 2022dmf** (normal SN Ia, d = 131.4 Mpc, DECam): Detected 5.95 days before ATLAS TNS discovery at age 1.06 d in `g` (18.9 sigma, M_V = -15.84) and `i` (19.7 sigma, M_V = -14.51), with a stacked non-detection 24 hours earlier to M_V > -10.79. No paper reports SN 2022dmf.
   - **SN 2021jag** (normal SN Ia, d = 36.1 Mpc, ZTF): Detected 2.02 days before ALeRCE TNS discovery at observed M_V = -12.34 in `zr` (5.67 sigma) and M_V = -11.53 in `zg` (3.24 sigma). Strong host reddening (peak g - r = +1.47, A_V,host ~ 3 mag) makes the intrinsic brightness near M_V = -15.3. No paper reports this epoch.
@@ -145,6 +146,7 @@ All publication-ready PNG figures are saved in `results/plots/`:
 - `SN_2021aabw_decam_diagnostic.png` — unreported DECam pre-discovery detections and MJD 59481.35 `i`-band hint.
 - `SN_2021jag_ztf_diagnostic.png` — heavily host-reddened ZTF pre-discovery detection (observed M_V = -12.34, intrinsic M_V ~ -15.3).
 - `SN_2024kce_ztf_diagnostic.png` — known Ia-pec boundary detection (age 1.0 d, M_V = -13.09; arXiv:2610.30674).
+- `SN_2023agm_hsc_diagnostic.png` — unreported 4-night Subaru HSC-r2 pre-discovery rise (Jan 14–17, 2023; age 1.38–4.21 d, 6.1–9.1 d before discovery, 10.5–400.8 sigma).
 
 ## Subaru HSC (SMOKA) cross-match and results
 
@@ -161,25 +163,26 @@ All 9,264 catalog targets (`d <= 600 Mpc`) were queried against the public SMOKA
 | Pre-explosion baseline in `[t_fl - 5 d, t_fl - 2 d)` | 16 | In-window pre-explosion frames |
 | Stacked depth reaches `M_V > -13` | 19 | 13 with sub-12-hour cadence (model depth when `LIM_MAG` missing) |
 | Verified-z, sub-12-h, BOTH pre-baseline AND `[t_fl - 2 d, t_fl + 2 d]` | 1 | **SN 2023agm** (`ZTF23aaaypty`, rank #2 overall) |
-| Autonomous forced PSF photometry completed | 0 | Blocked: SMOKA FITS downloads require a registered account |
+| Forced PSF difference photometry completed | 1 | **SN 2023agm** (39 clean science CCDs + 18 pre-2023 template CCDs via SMOKA) |
 
 The combined 3-archive ranking (`results/priority_targets.csv`) contains 394 targets (199 DECam, 157 ZTF, 38 HSC).
 
-### Top qualifying Subaru HSC target: SN 2023agm (`ZTF23aaaypty`)
+### Completed Subaru HSC photometry: SN 2023agm (`ZTF23aaaypty`)
 
-- **Catalog properties**: Type Ia, TNS spectroscopic `z_SN = 0.063` (`z_discrepancy_flag = False`), `d = 282.7 Mpc`, `DM = 37.26`, `A_V = 0.040`, discovery `2023-01-23 15:13 UTC` (`MJD 59967.63`), proxy `t_fl = 59962.63`.
-- **Combined ranking**: Rank **#2 overall** across all three archives (score `6.78`, behind only SN 2024kce in ZTF at `7.21`).
-- **Window coverage**: 81 unique `HSC-r2` exposures (4,365 s total, `sep = 0.244-0.764 deg`, 6.11-9.13 days before discovery) across 4 consecutive nights:
-  - `2023-01-14` (`NGC4258`): 5 x 5 s (`sep = 0.307-0.643 deg`).
-  - `2023-01-15` (`NGC4258` / `NGC4220`): 40 x 60 s (`NGC4258`, `sep = 0.244-0.697 deg`, median `LIM_MAG = 23.12`, per-night stack `m ~ 25.12`, `M ~ -12.18`) plus 2 x 5 s (`NGC4220`, `LIM_MAG = 21.57`).
-  - `2023-01-16` (`NGC4220`): 19 x 60 s plus 2 shorter frames (`sep = 0.554-0.721 deg`, median `LIM_MAG = 23.48`, per-night 60 s stack `m ~ 25.08`, `M ~ -12.22`).
-  - `2023-01-17` (`NGC4220`): 13 x 60 s (`sep = 0.566-0.764 deg`, median `LIM_MAG = 23.67`, per-night stack `m ~ 25.06`, `M ~ -12.23`). Some edge frames exceed the nominal 0.75 deg HSC field radius.
-- **Pre-explosion baseline**: 64 frames fall inside `[t_fl - 5 d, t_fl - 2 d)`, and 462 historical pre-2023 frames (including 134 `HSC-r2`) provide a deep external template.
-- **ZTF alert cross-check**: Public ALeRCE alerts for `ZTF23aaaypty` show `g = 18.50` on `2023-01-24` (`MJD 59968.43`) and peak `g = 17.94` (`M_g = -19.32`) on `2023-02-04` (`MJD 59979.35`). A typical 17-19 day SN Ia rise to `g` peak places true first light around `MJD 59960-59962` (`2023-01-16` to `2023-01-18`). The Jan 15-17 HSC `HSC-r2` exposures fall directly inside this expected first-light window.
+- **Catalog properties**: Normal Type Ia, TNS spectroscopic `z_SN = 0.063` (`z_discrepancy_flag = False`), `d = 282.7 Mpc`, `DM = 37.257`, `A_V = 0.040` (`A_r = 0.028`), TNS discovery `2023-01-23 15:13 UTC` (`MJD 59967.634`).
+- **Combined ranking**: Rank **#2 overall** across all three ground archives (score `6.78`).
+- **SMOKA single-CCD data reduction**: We mapped all 81 Jan 14–17, 2023 `HSC-r2` shots (program `o22226`, PI Takashi Murayama) to individual CCDs. Seventy-eight science CCDs cover SN 2023agm on-chip (3 Jan 15 frames fall in an inter-CCD gap). We also selected 25 deep 60 s pre-2023 `HSC-r2` template CCDs from 2020. We downloaded all 103 single-CCD FITS frames via SMOKA.
+- **Astrometry, calibration, and vetting**: We performed 4-amplifier overscan subtraction and gain normalization, then solved 2nd-order polynomial astrometry against Pan-STARRS DR2 stars (88/103 frames solved, median RMS `0.077 arcsec`, median 62 stars per CCD). We calibrated per-CCD AB zeropoints against Pan-STARRS DR2 `r`-band stars (`r2_HSC = r_PS1 + 0.002 + 0.015*(r-i)_PS1`). We built an 18-frame sigma-clipped 2020 `HSC-r2` template (median seeing `0.60 arcsec`). Local host-galaxy and field-source correlation vetting (`corr >= 0.97` for 60 s frames, `>= 0.90` for 5 s frames) retained 39 clean science cutouts. We applied Gaussian PSF matching before subtraction and ran forced Moffat-PSF photometry at the SN and 96 blank control positions, plus 905 leave-one-out empirical null trials on the 2020 template frames (`MAD-sigma = 1.003`).
+- **Measured pre-discovery rise (`DM = 37.257`, `A_r = 0.028`, `r -> V = -0.01`)**:
 
-### Access blocker for HSC photometry
+| UT Date | Frames (Exp) | Mean MJD | Rest Age (d) | Time vs Disc (d) | Flux (uJy) | Empirical SNR | r_AB (mag) | M_V (mag) | 3-sigma Limit (r / M_V) | p_ctrl / p_pre(2020) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2023-01-14 | 4 (20 s) | 59958.510 | 1.38 | -9.12 | 2.38 +/- 0.23 | 10.5 | 22.96 | -14.34 | >24.32 / >-12.98 | 0.000 / 0.0022 |
+| 2023-01-15 | 27 (1620 s) | 59959.504 | 2.32 | -8.13 | 5.43 +/- 0.05 | 107.8 | 22.06 | -15.23 | >25.95 / >-11.34 | 0.000 / <0.0011 |
+| 2023-01-16 | 4 (240 s) | 59960.583 | 3.33 | -7.05 | 11.62 +/- 0.05 | 215.4 | 21.24 | -16.06 | >25.88 / >-11.42 | 0.000 / <0.0011 |
+| 2023-01-17 | 4 (240 s) | 59961.516 | 4.21 | -6.12 | 18.82 +/- 0.05 | 400.8 | 20.71 | -16.58 | >26.03 / >-11.27 | 0.000 / <0.0011 |
 
-SMOKA allows anonymous metadata searches (`HSCsearch`), but raw HSC FITS downloads require a registered SMOKA user account and password via the web UI or standard DRM email (`help_mail_req.jsp`). The dedicated DRM-HSC email system (`help_hsc_req.jsp`) currently covers observations only through `2021-07-05`. No autonomous FITS download or forced PSF photometry was executed for HSC. Requesting the Jan 2023 `NGC4258`/`NGC4220` shots (and historical `HSC-r2` templates) with a registered SMOKA account is the top follow-up step from this search.
+- **First-light fit and target-regime classification**: A `t^2` fireball fit to the four nights yields `t_fl = MJD 59957.04 +/- 0.09` (`2023-01-13.04 UT`; Jan 12 at 5:58 PM MT; `chi^2 = 4.03` for 2 dof). A free power-law fit gives `alpha = 2.97 +/- 0.87` (`t_fl = MJD 59955.62 +/- 1.31`). The fitted first light matches the public ALeRCE ZTF `g`-band peak (`MJD 59976-59979`, rest-frame rise `~18-20 d`). The 2023-01-14 detection is a **real, unreported ultra-early detection** at rest-frame age `1.38 +/- 0.09 d` (9.12 d before discovery), passing `age < 2 d`. At `M_V = -14.34`, it is 1.34 mag brighter than the `M_V > -13` cut, though the HSC stacks reach 3-sigma sensitivity `M_V > -12.98` (Jan 14) and `M_V > -11.34` to `-11.42` (Jan 15–17). Diagnostic cutouts and light curve are saved in `results/plots/SN_2023agm_hsc_diagnostic.png`. Outputs are saved in `results/hsc_2023agm_summary.csv`, `results/lightcurves/2023agm_hsc_epochs.csv`, and `results/lightcurves/2023agm_hsc_stacked.csv`.
 
 ### Other notable HSC matches and cross-archive overlap
 

@@ -6,7 +6,7 @@ __pycache__/
 *.pyo
 *.egg-info/
 
-# Large astronomical data & archive caches
+# Large astronomical data, FITS files, & archive caches
 *.fits
 *.fits.gz
 *.fit
@@ -17,9 +17,16 @@ __pycache__/
 cutouts/
 data/cutouts/
 data/hsc_cache/
+data/hsc_2023agm/
+ground/data/hsc_2023agm/
 data/mast_cache/
 data/raw/
 debug/
+
+# Credentials & secrets
+.smoka-credentials
+*credentials*
+.env
 
 # Logs & scratch
 *.log
