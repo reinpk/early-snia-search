@@ -433,11 +433,14 @@ def main():
         # 3. Drop every detection before estimated first light (the blue squares), Peter 2026-12-28.
         drop_pre_tfl = pts["kind"] == "pre_tfl_detection"
         print("dropped detections before estimated first light", int((drop_pre_tfl & ~(drop_shallow_ul | drop_proxy)).sum()))
-        pts = pts[~(drop_shallow_ul | drop_proxy | drop_pre_tfl)].copy()
+        # 4. Drop the purple "Brighter pre-discovery / early detection" series entirely, Peter 2026-12-28.
+        #    These are bright near-misses above the M_V = -13 goal, plus the dust-reddened SN 2021jag.
+        drop_brighter = pts["kind"] == "brighter_detection"
+        print("dropped brighter pre-discovery / early detections", int((drop_brighter & ~(drop_shallow_ul | drop_proxy | drop_pre_tfl)).sum()))
+        pts = pts[~(drop_shallow_ul | drop_proxy | drop_pre_tfl | drop_brighter)].copy()
         styles = {
             "strict": dict(marker="*", s=160, c="#e31a1c", label="Strict early detection (age < 2 d, M_V > -13)"),
             "near_miss": dict(marker="o", s=42, c="#ff7f00", label="Near-miss early detection (age < 2 d, M_V near -13)"),
-            "brighter_detection": dict(marker="o", s=28, c="#6a3d9a", label="Brighter pre-discovery / early detection"),
             "pre_tfl_detection": dict(marker="s", s=24, c="#1f78b4", label="Detection before estimated first light"),
             "post_2d_detection": dict(marker="D", s=24, c="#b15928", label="Detection after age 2 d"),
             "upper_limit": dict(marker="v", s=28, c="#4d4d4d", label="5-sigma upper limit"),

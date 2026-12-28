@@ -3,6 +3,8 @@
 body { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 10.5pt; color: #1e293b; line-height: 1.45; }
 h1 { font-size: 17pt; margin: 0 0 6px 0; color: #0f172a; }
 h2 { font-size: 13pt; margin: 14px 0 6px 0; color: #0f172a; border-bottom: 1px solid #cbd5e1; padding-bottom: 3px; }
+h2 { break-after: avoid; page-break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
 p { margin: 4px 0; }
 ul { margin: 4px 0 4px 18px; padding: 0; }
 .page { page-break-after: always; }
@@ -32,11 +34,20 @@ img { width: 100%; border: 0.6px solid #cbd5e1; }
 <li><b>SN 2021kvm:</b> DECam i, single epoch, MJD 59327.277, age +0.26 d, 7.18 d before discovery, SNR 6.91, i = 22.671, M<sub>V</sub> = &minus;12.769.</li>
 </ul>
 <p>The HSC reductions add 0 strict early detections.</p>
-<div class="note">The literature check of novelty for the 3 DECam rows is not yet finished. SN 2013bz has a published light-curve study (Tiwari et al. 2023).</div>
+
 </div>
 
 <div class="page">
 <h1>Near-misses, brighter detections, and upper limits</h1>
+<h2>Novelty check of the 3 DECam strict detections</h2>
+<div class="note">
+<p>We checked TNS, WISeREP, the Rochester list, arXiv, INSPIRE full text and Crossref for the 3 DECam strict detections. We found no published or public report of a detection at or before the DECam epoch for SN 2013bz, SN 2022tvz or SN 2021kvm. All 3 appear to be new, unreported early DECam detections.</p>
+<p>Tiwari et al. (2023) started photometry of SN 2013bz on 2013-05-02, after maximum, and the CSP papers list only later spectra, so the published studies do not report the DECam detections on MJD 56399-56400.</p>
+<p>ZTF detected SN 2022tvz on MJD 59827.263, 2.14 days after the DECam stack, and the ZTF and ATLAS non-detections near the DECam epoch have limits near 19.7-20.4, much shallower than our i = 22.10.</p>
+<p>The ZTF non-detection of SN 2021kvm at MJD 59328.354 has a limit of g = 19.38, much shallower than our i = 22.67, and the Pan-STARRS report from 2018 is not related to the 2021 supernova.</p>
+<p>This check cannot include NASA ADS full-text search or the text of CBET 3507, so we describe the result as &lsquo;appears unreported&rsquo;.</p>
+</div>
+
 <h2>Near-misses and brighter pre-discovery detections</h2>
 <p>DECam class EARLY_BRIGHT_NEARMISS: 129 targets.</p>
 <p>85 are before estimated first light. 43 are at age 0 to 2 d and are brighter than M<sub>V</sub> = &minus;13.</p>
@@ -59,15 +70,20 @@ img { width: 100%; border: 0.6px solid #cbd5e1; }
 <p>The final chart shows only 5-sigma upper limits that are fainter than M<sub>V</sub> = &minus;13. These limits sit below the dashed M<sub>V</sub> = &minus;13 line. The tables keep every limit.</p>
 <p>The final chart does not plot proxy-phased points of the non-strict detection classes. Open symbols remain only on the few kept strict or reference points that use the proxy B-max. SN 2013bz uses the proxy and stays on the chart.</p>
 <p>The final chart does not plot the detections before the estimated first light. These were the blue squares. The tables keep these detections.</p>
-<p>Plotted overlay points on the full-range chart, inside the x-range: 5 strict early detections, 27 brighter pre-discovery or early detections, 5 detections after age 2 days, and 48 five-sigma upper limits. The chart also shows 4 labeled deep HSC limits.</p>
-<p>The zoom from &minus;20 to &minus;13 days shows 5 strict early detections, 18 brighter pre-discovery or early detections, 4 detections after age 2 days, and 32 five-sigma upper limits, plus the labeled SN 2023eqp limit.</p>
+<p>The final chart does not plot the purple &ldquo;brighter pre-discovery / early detection&rdquo; points. These points are bright near-misses. They are brighter than the M<sub>V</sub> = &minus;13 goal. This group also included the dust-reddened SN 2021jag. The tables keep these detections.</p>
+<h2>SN 2021jag is a dust-reddened case</h2>
+<p>SN 2021jag is a ZTF pre-discovery detection. It is about 2.0 days before the TNS discovery. The point is at MJD 59313.22 in the zr band. The signal-to-noise is 5.67. The observed r magnitude is 20.49. The observed M<sub>V</sub> is &minus;12.34. The redshift is 0.0084, which is about 36 Mpc.</p>
+<p>The observed faintness comes from dust in the host galaxy. The color near peak is g&minus;r = +1.47. This means about A<sub>V</sub> = 3 mag of host extinction. The dereddened intrinsic brightness is about M<sub>V</sub> = &minus;15.3. This is a normal-luminosity Type Ia.</p>
+<p>Therefore SN 2021jag is a reddened normal Ia. It is not an intrinsically faint early detection. The final headline chart does not plot it.</p>
+<p>Plotted overlay points on the full-range chart, inside the x-range: 5 strict early detections, 5 detections after age 2 days, and 48 five-sigma upper limits. The chart also shows 4 labeled deep HSC limits.</p>
+<p>The zoom from &minus;20 to &minus;13 days shows 5 strict early detections, 4 detections after age 2 days, and 32 five-sigma upper limits, plus the labeled SN 2023eqp limit.</p>
 <p>This is the final result. Some targets have no usable photometry because the public frames do not cover the source or do not support photometry.</p>
 </div>
 
 <div class="page">
 <h2>Full-range B-band maximum chart. Final 2013/14&ndash;2026.</h2>
 <img src="file:///workspace/early-snia-search/ground/results/plots/headline_bmax_three_sne_2020_2026.png">
-<div class="cap">The chart shows only 5-sigma upper limits fainter than M<sub>V</sub> = &minus;13. It does not show proxy-phased non-strict detections. It does not show detections before the estimated first light. The three new DECam strict detections are SN 2013bz, SN 2022tvz, and SN 2021kvm.</div>
+<div class="cap">The chart shows only 5-sigma upper limits fainter than M<sub>V</sub> = &minus;13. It does not show proxy-phased non-strict detections. It does not show detections before the estimated first light. It does not show the purple brighter pre-discovery or early detections. The three new DECam strict detections are SN 2013bz, SN 2022tvz, and SN 2021kvm.</div>
 </div>
 
 <div>

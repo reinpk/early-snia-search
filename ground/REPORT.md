@@ -37,9 +37,21 @@ The full-archive DECam reduction flags 3 additional strict early detections. All
 | SN 2022tvz | 101.58 | i | 2 h stack | 59825.126 | +1.34 | -6.73 | 9.57 | 22.104 | -12.977 | cross-survey color term |
 | SN 2021kvm | 100.99 | i | single | 59327.277 | +0.26 | -7.18 | 6.91 | 22.671 | -12.769 | cross-survey color term |
 
-These 3 rows pass the pipeline cuts. The literature check of novelty is not yet finished. SN 2013bz has a published photometric study (Tiwari et al. 2023). The age of SN 2013bz depends on a proxy first-light time.
+These 3 rows pass the pipeline cuts. SN 2013bz has a published photometric study (Tiwari et al. 2023). The age of SN 2013bz depends on a proxy first-light time.
 
-If the 2 earlier ZTF strict detections are counted with these 3 DECam rows, the pipeline strict count is 5. The new DECam rows are not yet confirmed as unknown.
+If the 2 earlier ZTF strict detections are counted with these 3 DECam rows, the pipeline strict count is 5.
+
+## Novelty check of the 3 DECam strict detections
+
+We checked TNS, WISeREP, the Rochester list, arXiv, INSPIRE full text and Crossref for the 3 DECam strict detections. We found no published or public report of a detection at or before the DECam epoch for SN 2013bz, SN 2022tvz or SN 2021kvm. All 3 appear to be new, unreported early DECam detections.
+
+Tiwari et al. (2023) started photometry of SN 2013bz on 2013-05-02, after maximum, and the CSP papers list only later spectra, so the published studies do not report the DECam detections on MJD 56399-56400.
+
+ZTF detected SN 2022tvz on MJD 59827.263, 2.14 days after the DECam stack, and the ZTF and ATLAS non-detections near the DECam epoch have limits near 19.7-20.4, much shallower than our i = 22.10.
+
+The ZTF non-detection of SN 2021kvm at MJD 59328.354 has a limit of g = 19.38, much shallower than our i = 22.67, and the Pan-STARRS report from 2018 is not related to the 2021 supernova.
+
+This check cannot include NASA ADS full-text search or the text of CBET 3507, so we describe the result as 'appears unreported'.
 
 The Subaru HSC full-archive reduction has 0 strict early detections. The earlier HSC batch also has 0 strict early detections.
 
@@ -83,7 +95,17 @@ The final chart does not plot proxy-phased points of the non-strict detection cl
 
 The final chart does not plot the detections before the estimated first light. These were the blue squares. The tables keep these detections.
 
-Plotted overlay points on the full-range chart, inside the x-range: 5 strict early detections, 27 brighter pre-discovery or early detections, 5 detections after age 2 days, and 48 five-sigma upper limits. The chart also shows 4 labeled deep HSC limits: SN 2022joj, SN 2022lxq on 2 nights, and SN 2023eqp. The zoom from -20 to -13 days shows 5 strict early detections, 18 brighter pre-discovery or early detections, 4 detections after age 2 days, and 32 five-sigma upper limits, plus the labeled SN 2023eqp limit.
+The final chart does not plot the purple "brighter pre-discovery / early detection" points. These points are bright near-misses. They are brighter than the M_V = -13 goal. This group also included the dust-reddened SN 2021jag. The tables keep these detections.
+
+## SN 2021jag is a dust-reddened case
+
+SN 2021jag is a ZTF pre-discovery detection. It is about 2.0 days before the TNS discovery. The point is at MJD 59313.22 in the zr band. The signal-to-noise is 5.67. The observed r magnitude is 20.49. The observed M_V is -12.34. The redshift is 0.0084, which is about 36 Mpc.
+
+The observed faintness comes from dust in the host galaxy. The color near peak is g-r = +1.47. This means about A_V = 3 mag of host extinction. The dereddened intrinsic brightness is about M_V = -15.3. This is a normal-luminosity Type Ia.
+
+Therefore SN 2021jag is a reddened normal Ia. It is not an intrinsically faint early detection. The final headline chart does not plot it.
+
+Plotted overlay points on the full-range chart, inside the x-range: 5 strict early detections, 5 detections after age 2 days, and 48 five-sigma upper limits. The chart also shows 4 labeled deep HSC limits: SN 2022joj, SN 2022lxq on 2 nights, and SN 2023eqp. The zoom from -20 to -13 days shows 5 strict early detections, 4 detections after age 2 days, and 32 five-sigma upper limits, plus the labeled SN 2023eqp limit.
 
 - Full range: `results/plots/headline_bmax_three_sne_2020_2026.png` and `.pdf`
 - Zoom from rest-frame -20 to -13 days: `results/plots/headline_bmax_three_sne_2020_2026_zoom_m20_m13.png` and `.pdf`
