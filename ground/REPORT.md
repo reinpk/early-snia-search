@@ -1,3 +1,89 @@
+# INTERMEDIATE RESULT — Early ground-based Type Ia search, 2013/14-2026
+
+Snapshot time: 2026-12-28 05:00 MT.
+
+This section is an intermediate readout. It uses the reductions that were on disk at 05:00 MT on 2026-12-28.
+
+## Coverage at this snapshot
+
+The extended candidate list has 406 full-archive candidates. There are 343 DECam candidates and 63 Subaru HSC candidates.
+
+All 406 candidates have a result row on disk.
+
+- DECam: 343 of 343 candidates have a row in `results/decam_batch_photometry_summary.csv`.
+- Subaru HSC full archive: 63 of 63 candidates have rows in `results/hsc_fullarchive_photometry_summary.csv`.
+- The earlier 2020-2026 ZTF, DECam, and HSC results remain in `results/master_photometry_summary.csv`.
+
+Not every candidate has usable photometry.
+
+- DECam `NO_VALID_DATA`: 103 targets. Most of these are geometric misses: no active CCD hit, or the source is on a CCD edge or chip gap.
+- Subaru HSC failed or no valid data: 13 targets. These are zero-point or cutout failures, failed astrometry, missing templates, or an off-CCD position.
+- Usable DECam photometry: 240 targets.
+- Usable HSC full-archive photometry: 50 targets.
+
+The pipeline has attempted every candidate. Some targets still have no usable measurement.
+
+## Strict early detections
+
+The search cuts are rest-frame age < 2 days and M_V > -13.
+
+The earlier 2020-2026 search found 2 new unreported strict ZTF detections: SN 2021qvv and SN 2026afco.
+
+The full-archive DECam reduction flags 3 additional strict early detections. All 3 use a cross-survey template. Each has the caveat `cross_survey_color_term`.
+
+| Target | Distance (Mpc) | Band | Mode | MJD | Rest age vs t_fl (d) | Days vs discovery | SNR | m_AB | M_V | Caveat |
+| --- | ---: | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| SN 2013bz | 64.98 | r | 6 h stack | 56400.175 | +1.87 | -3.10 | 22.15 | 21.301 | -12.856 | cross-survey color term; first-light time is the discovery-minus-5-day proxy |
+| SN 2022tvz | 101.58 | i | 2 h stack | 59825.126 | +1.34 | -6.73 | 9.57 | 22.104 | -12.977 | cross-survey color term |
+| SN 2021kvm | 100.99 | i | single | 59327.277 | +0.26 | -7.18 | 6.91 | 22.671 | -12.769 | cross-survey color term |
+
+These 3 rows pass the pipeline cuts. This readout does not finish a literature check of novelty. SN 2013bz has a published photometric study (Tiwari et al. 2023). The age of SN 2013bz depends on a proxy first-light time.
+
+If the 2 earlier ZTF strict detections are counted with these 3 DECam rows, the pipeline strict count is 5. The new DECam rows are not yet confirmed as unknown.
+
+The Subaru HSC full-archive reduction has 0 strict early detections. The earlier HSC batch also has 0 strict early detections.
+
+## Near-misses and brighter detections
+
+DECam class `EARLY_BRIGHT_NEARMISS`: 129 targets. This class is broader than a near-miss at M_V = -13.
+
+- 85 of these detections are before the estimated first light.
+- 43 are at rest-frame age 0 to 2 days and are brighter than M_V = -13.
+- The closest early DECam detections to M_V = -13 are SN 2025muf (age 0.78 d, M_V = -13.55, SNR 11.2, g) and SN 2022sai (age 0.96 d, M_V = -13.99, SNR 8.6, i).
+- 1 detection is after age 2 days.
+
+Subaru HSC full archive, by target:
+
+- Early bright detections: 6 targets. All are brighter than M_V = -13.
+- Pre-first-light bright detections only: 3 targets.
+- Detections after age 2 days only: 8 targets.
+
+Earlier HSC batch near-misses remain SN 2021sve (HSC-g, age +1.06 d, M_V = -13.71, SNR 14.1) and SN 2021dlb (HSC-r2, age +0.20 d, M_V = -13.73, SNR 50.2).
+
+Cross-survey HSC detections SN 2022oie, SN 2024pjj, and SN 2022lov are brighter than M_V = -16. They are now in the master table.
+
+## Upper limits
+
+- DECam 5-sigma upper-limit targets: 108. Of these, 102 have an M_V limit. 21 of those limits are fainter than M_V = -13.
+- Subaru HSC full-archive upper-limit bins: 40. 6 of those limits are fainter than M_V = -13.
+- Earlier deep HSC limits remain: SN 2022joj M_V > -11.19, SN 2022lxq M_V > -10.99 and M_V > -11.14, SN 2023eqp M_V > -12.64, and SN 2023jdk M_V > -15.84.
+- SN 2023ema rescue: the template astrometry did not lock. The direct 5-sigma limit is g > 19.75, M_V > -17.23, at rest-frame age -1.77 d. This limit is not host-subtracted.
+
+Six DECam limits are in narrow or medium bands and have no M_V. Four DECam detections are also in narrow or medium bands and have no M_V. These rows stay in the tables. They are not plotted on the M_V chart.
+
+## Master table and chart
+
+`results/master_photometry_summary.csv` now has 453 rows. It keeps the earlier 47 rows. It adds 343 DECam full-archive rows and 63 HSC full-archive rows. It also updates the later cross-survey results and the SN 2023ema rescue.
+
+The B-band maximum headline chart shows the earlier three HSC supernovae, the Ni et al. (2023) benchmark curves, the M_V = -13 line, and the new detections and 5-sigma limits.
+
+- Full range: `results/plots/headline_bmax_three_sne_2020_2026.png` and `.pdf`
+- Zoom from rest-frame -20 to -13 days: `results/plots/headline_bmax_three_sne_2020_2026_zoom_m20_m13.png` and `.pdf`
+
+The phase axis uses a SALT2 B-band maximum when a usable ZTF fit exists. Otherwise it uses the proxy B-max = t_fl + 18.5*(1+z) days. Open symbols mark the proxy. SN 2013bz uses this proxy.
+
+---
+
 # Early ground-based observations of Type Ia supernovae, 2020-2026
 
 Report updated on 2026-12-27 (21:35 MT) with completed Subaru HSC batch photometry for all 17 early-coverage 2020-2026 targets (16 reduced + SN 2020adeu non-sky note), bundled with the companion 2018-2026 TESS analysis (`/workspace/early-snia-tess/REPORT.md`).

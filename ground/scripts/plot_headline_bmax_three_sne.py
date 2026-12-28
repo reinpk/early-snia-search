@@ -380,8 +380,8 @@ def main():
     ax.set_ylim(-9.8, -19.85)
     ax.set_xlabel("Rest-frame days since $B$-band maximum (SALT2)", fontsize=13.5)
     ax.set_ylabel("AB absolute magnitude (MW extinction corrected)", fontsize=13.5)
-    ax.set_title("2020-2026 Subaru HSC Early Type Ia Detections and Deep Upper Limits vs. Benchmark Early Light Curves",
-                 fontsize=13.5, fontweight="bold", pad=10)
+    ax.set_title("INTERMEDIATE 2013/14-2026: Early Type Ia Detections and 5-sigma Upper Limits vs. B-band Maximum",
+                 fontsize=12.5, fontweight="bold", pad=10)
 
     # Right y-axis: Flux at 10 pc
     axr = ax.twinx()
@@ -409,13 +409,108 @@ def main():
     ]
     ax.legend(handles=handles, loc="lower right", ncol=1, fontsize=8.8, frameon=True, framealpha=0.93, edgecolor="#cccccc")
 
+
+    # Intermediate full-archive overlay: all reduced detections and 5-sigma limits.
+    pts_path = RES / "intermediate_readout_points.csv"
+    if pts_path.exists():
+        pts = pd.read_csv(pts_path)
+        pts = pts[pts["M_V"].notna() & pts["phase_bmax_rest_d"].notna()].copy()
+        # Do not redraw the three highlighted HSC supernovae or the four labeled deep limits.
+        skip = {"SN 2023agm", "SN 2021sve", "SN 2021dlb", "SN 2022joj", "SN 2022lxq", "SN 2023eqp", "SN 2023jdk"}
+        pts = pts[~pts["iau_name"].isin(skip)]
+        styles = {
+            "strict": dict(marker="*", s=160, c="#e31a1c", label="Strict early detection (age < 2 d, M_V > -13)"),
+            "near_miss": dict(marker="o", s=42, c="#ff7f00", label="Near-miss early detection (age < 2 d, M_V near -13)"),
+            "brighter_detection": dict(marker="o", s=28, c="#6a3d9a", label="Brighter pre-discovery / early detection"),
+            "pre_tfl_detection": dict(marker="s", s=24, c="#1f78b4", label="Detection before estimated first light"),
+            "post_2d_detection": dict(marker="D", s=24, c="#b15928", label="Detection after age 2 d"),
+            "upper_limit": dict(marker="v", s=28, c="#4d4d4d", label="5-sigma upper limit"),
+        }
+        for kind, st in styles.items():
+            sub = pts[pts["kind"] == kind]
+            if sub.empty:
+                continue
+            salt = sub[sub["bmax_method"].astype(str).str.startswith("SALT2")]
+            prox = sub[~sub["bmax_method"].astype(str).str.startswith("SALT2")]
+            if len(salt):
+                ax.scatter(salt["phase_bmax_rest_d"], salt["M_V"], marker=st["marker"], s=st["s"],
+                           c=st["c"], edgecolors="black", linewidths=0.35, alpha=0.78, zorder=6)
+            if len(prox):
+                ax.scatter(prox["phase_bmax_rest_d"], prox["M_V"], marker=st["marker"], s=st["s"],
+                           facecolors="none", edgecolors=st["c"], linewidths=0.9, alpha=0.85, zorder=6)
+            if kind == "upper_limit":
+                for _, x in sub.iterrows():
+                    ax.annotate("", xy=(x["phase_bmax_rest_d"], x["M_V"] + 0.38),
+                                xytext=(x["phase_bmax_rest_d"], x["M_V"] + 0.04),
+                                arrowprops=dict(arrowstyle="-|>", color="#4d4d4d", lw=0.6, mutation_scale=6),
+                                zorder=5)
+        # Label the three new strict DECam detections.
+        for name, dx, dy in [("SN 2013bz", 0.3, 0.55), ("SN 2022tvz", 0.3, -0.55), ("SN 2021kvm", -0.2, 0.7)]:
+            sub = pts[(pts["iau_name"] == name) & (pts["kind"] == "strict")]
+            if sub.empty:
+                continue
+            x = sub.iloc[0]
+            ax.annotate(
+                f"{name}\n{x['phase_bmax_rest_d']:.1f} d, $M_V$={x['M_V']:.2f}",
+                xy=(x["phase_bmax_rest_d"], x["M_V"]),
+                xytext=(x["phase_bmax_rest_d"] + dx, x["M_V"] + dy),
+                fontsize=7.6, color="#a50f15",
+                arrowprops=dict(arrowstyle="->", color="#a50f15", lw=0.8),
+                zorder=13,
+            )
+        extra = []
+        for kind, st in styles.items():
+            if (pts["kind"] == kind).any():
+                extra.append(Line2D([0], [0], marker=st["marker"], ls="none", ms=8 if kind == "strict" else 6,
+                                    color=st["c"], markeredgecolor="black", label=st["label"]))
+        extra.append(Line2D([0], [0], marker="o", ls="none", ms=6, markerfacecolor="none",
+                            markeredgecolor="#333333", label="Open symbol: B-max from t_fl + 18.5 d proxy"))
+        old_leg = ax.get_legend()
+        handles = list(old_leg.legend_handles) if old_leg is not None else []
+        ax.legend(handles=handles + extra, loc="lower right", ncol=1, fontsize=7.4,
+                  frameon=True, framealpha=0.93, edgecolor="#cccccc")
+        print("overlay points", len(pts), pts["kind"].value_counts().to_dict())
+
     fig.tight_layout()
+    # Full-range chart
+    full_title = ax.get_title()
+    full_xlim = ax.get_xlim()
     out_png = PLOTS / "headline_bmax_three_sne_2020_2026.png"
     out_pdf = PLOTS / "headline_bmax_three_sne_2020_2026.pdf"
     fig.savefig(out_png, dpi=300, bbox_inches="tight")
     fig.savefig(out_pdf, bbox_inches="tight")
-    plt.close(fig)
     print(f"Saved {out_png} and {out_pdf}")
+
+    # Zoom chart: early-rise window only, rest-frame -20 to -13 d from B-max
+    ZLO, ZHI = -20.0, -13.0
+    # Hide any text/annotation whose anchor x falls outside the zoom window, so
+    # bbox_inches="tight" does not pad in huge whitespace for off-window labels.
+    hidden = []
+    for txt in list(ax.texts):
+        try:
+            tx = txt.get_position()[0]
+        except Exception:
+            continue
+        if tx < ZLO - 0.3 or tx > ZHI + 0.3:
+            if txt.get_visible():
+                hidden.append(txt)
+                txt.set_visible(False)
+    ax.set_xlim(ZLO, ZHI)
+    ax.set_title(full_title + "  (early-rise zoom: -20 to -13 d)",
+                 fontsize=11.5, fontweight="bold", pad=10)
+    fig.tight_layout()
+    zoom_png = PLOTS / "headline_bmax_three_sne_2020_2026_zoom_m20_m13.png"
+    zoom_pdf = PLOTS / "headline_bmax_three_sne_2020_2026_zoom_m20_m13.pdf"
+    fig.savefig(zoom_png, dpi=300, bbox_inches="tight")
+    fig.savefig(zoom_pdf, bbox_inches="tight")
+    print(f"Saved {zoom_png} and {zoom_pdf}")
+
+    # Restore full range and label visibility before closing
+    for txt in hidden:
+        txt.set_visible(True)
+    ax.set_xlim(full_xlim)
+    ax.set_title(full_title, fontsize=13.5, fontweight="bold", pad=10)
+    plt.close(fig)
 
 
 if __name__ == "__main__":

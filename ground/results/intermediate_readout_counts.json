@@ -1,0 +1,21 @@
+{
+  "master_rows": 453,
+  "master_existing_kept": 47,
+  "decam_rows_added": 343,
+  "hsc_targets_added": 63,
+  "points": 370,
+  "point_kinds": {
+    "upper_limit": 204,
+    "pre_tfl_detection": 90,
+    "brighter_detection": 58,
+    "post_2d_detection": 9,
+    "strict": 5,
+    "near_miss": 4
+  },
+  "decam_class": {
+    "EARLY_BRIGHT_NEARMISS": 129,
+    "NON_DETECTION_UPPER_LIMIT": 108,
+    "NO_VALID_DATA": 103,
+    "STRICT_EARLY_DETECTION": 3
+  }
+}
