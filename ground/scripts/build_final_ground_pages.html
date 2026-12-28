@@ -11,6 +11,15 @@ ul { margin: 4px 0 4px 18px; padding: 0; }
 .note { background: #f0fdf4; border-left: 4px solid #0f766e; padding: 6px 10px; margin: 8px 0; }
 img { width: 100%; border: 0.6px solid #cbd5e1; }
 .cap { font-size: 9pt; color: #334155; margin-top: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 8.3pt; margin: 6px 0; }
+th, td { border: 0.6px solid #cbd5e1; padding: 2px 5px; text-align: left; vertical-align: top; }
+th { background: #f1f5f9; }
+td.n, th.n { text-align: right; white-space: nowrap; }
+td.sn { white-space: nowrap; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+h1.add { font-size: 15.5pt; }
+h3 { font-size: 11pt; margin: 10px 0 4px 0; color: #0f172a; }
+.small { font-size: 9.3pt; }
 </style></head><body>
 
 <div class="page">
@@ -91,6 +100,79 @@ img { width: 100%; border: 0.6px solid #cbd5e1; }
 <h2>Zoom: rest-frame &minus;20 to &minus;13 days from B-band maximum.</h2>
 <img src="file:///workspace/early-snia-search/ground/results/plots/headline_bmax_three_sne_2020_2026_zoom_m20_m13.png">
 <div class="cap">Early-rise zoom (&minus;20 to &minus;13 d). Each multi-epoch supernova keeps its own color and dotted track; single-point upper limits stay gray. Both the shape key and the per-supernova color key sit below the axes and cover no point or callout.</div>
+</div>
+
+
+
+<div class="page" style="page-break-before: always;">
+<h1 class="add">Addendum: Kepler/K2 and Vera C. Rubin Observatory completeness checks</h1>
+<p class="small">Addendum date: 2026-12-28 (MT). The science cut is rest-frame age &lt; 2 days and M<sub>V</sub> &gt; &minus;13. Neither check found a new strict early detection.</p>
+
+<h3>Kepler and K2 (2009&ndash;2018)</h3>
+<p class="small">Kepler and K2 downloaded small pixel stamps around pre-selected targets. A supernova can fall on these pixels by chance.</p>
+<ul class="small">
+<li>Input catalog: 4,414 spectroscopically confirmed Type Ia supernovae from 2009&ndash;2018.</li>
+<li>44 supernovae fell in Kepler prime or K2 campaign footprints and dates. 18 had time-overlapping MAST Target Pixel File cone matches.</li>
+<li>15 supernovae landed on collected K2 pixels. None landed on Kepler prime pixels. SN 2009hw missed the closest stamp by 2.35 pixels.</li>
+<li>2 pixel hits have a published K2 light curve: SN 2018oh (51.9 Mpc, first 6 h rise bin about M<sub>V</sub> &minus;13.5) and SN 2018agk (114.1 Mpc, first 6 h rise bin about M<sub>V</sub> &minus;13.3).</li>
+<li>13 pixel hits have no published K2 light-curve paper in this search (arXiv, INSPIRE, Crossref, ATel pages, web search). ADS full-text search needs a token and was not used.</li>
+<li>Of these 13: 5 have the K2 rise covered at 149&ndash;363 Mpc, with the brightest early 6 h bin between M<sub>V</sub> &minus;15.76 and &minus;17.19. 1 is an uncertain detection (SN 2018bft). 4 have decline or late data only. 3 are not detected.</li>
+<li>Only SN 2018oh has a 6 h 5-sigma limit fainter than M<sub>V</sub> = &minus;13 (about &minus;11.8). SN 2018oh is already published. Kp is not V, so the Kepler M<sub>V</sub> values are approximate.</li>
+</ul>
+<div class="cap" style="margin:6px 0 2px 0;">The 15 confirmed Type Ia supernovae on collected K2 pixels, ordered by distance.</div>
+<table>
+<tr><th>SN</th><th>K2 campaign</th><th class="n">Distance (Mpc)</th><th>K2 light curve</th><th>Literature status</th></tr>
+<tr><td class="sn">SN 2018oh</td><td>C16</td><td class="n">51.9</td><td>detected, rise covered</td><td>published K2 light curve</td></tr>
+<tr><td class="sn">SN 2018agk</td><td>C17</td><td class="n">114.1</td><td>detected, rise covered</td><td>published K2 light curve</td></tr>
+<tr><td class="sn">KSN2015a</td><td>C5</td><td class="n">149.4</td><td>detected, rise covered</td><td>K2 discovery in ATel 7664; no K2 light-curve paper found</td></tr>
+<tr><td class="sn">SN 2017hbf</td><td>C15</td><td class="n">167.5</td><td>detected, rise covered</td><td>no Kepler/K2 publication found</td></tr>
+<tr><td class="sn">SN 2018nt</td><td>C16</td><td class="n">167.5</td><td>not detected</td><td>ATel 11344, KEGS name C16-0043</td></tr>
+<tr><td class="sn">SN 2017ejc</td><td>C14</td><td class="n">217.0</td><td>detected, decline only</td><td>ATel 10539, C14 galaxy EPIC 248756699</td></tr>
+<tr><td class="sn">SN 2018yi</td><td>C17</td><td class="n">245.3</td><td>detected, decline only</td><td>no Kepler/K2 publication found</td></tr>
+<tr><td class="sn">SN 2018ha</td><td>C16</td><td class="n">273.3</td><td>not detected</td><td>ATel 11344, KEGS name C16-0061</td></tr>
+<tr><td class="sn">SN 2018alh</td><td>C17</td><td class="n">287.4</td><td>detected, rise covered</td><td>no Kepler/K2 publication found</td></tr>
+<tr><td class="sn">SN 2018bft</td><td>C17</td><td class="n">339.4</td><td>probable detection, uncertain</td><td>ATel 11663, KEGS name C17-0118</td></tr>
+<tr><td class="sn">SN 2017flo</td><td>C14</td><td class="n">356.3</td><td>detected, rise covered</td><td>no Kepler/K2 publication found</td></tr>
+<tr><td class="sn">SN 2017jc</td><td>C12</td><td class="n">363.3</td><td>detected, rise covered</td><td>ATel 9973, Kepler C12 galaxy</td></tr>
+<tr><td class="sn">SN 2018fou</td><td>C19</td><td class="n">411.5</td><td>detected, late only</td><td>ATel 12036, observed by K2 in C19</td></tr>
+<tr><td class="sn">SN 2017iws</td><td>C16</td><td class="n">416.3</td><td>not detected</td><td>no Kepler/K2 publication found</td></tr>
+<tr><td class="sn">SN 2017gfg</td><td>C15</td><td class="n">460.3</td><td>detected, decline only</td><td>no Kepler/K2 publication found</td></tr>
+</table>
+</div>
+
+<div>
+<h2>Addendum, continued: Vera C. Rubin Observatory (October 2024 &ndash; December 2026)</h2>
+<ul class="small">
+<li>DP1 and DP2 images and catalogs require a Rubin Science Platform account. Only Rubin data-rights holders can have this account.</li>
+<li>Rubin alerts are public without login through the Fink/LSST and ALeRCE/LSST APIs. The public alert nights run from 2025-10-25 to 2026-12-27.</li>
+<li>This check uses broker alert photometry only. It does not use Rubin Science Platform images.</li>
+</ul>
+<table>
+<tr><th>Item</th><th class="n">Count</th></tr>
+<tr><td>Spectroscopically confirmed Type Ia supernovae checked (discovered 2024-10-02 to 2026-12-25, z &le; 0.10)</td><td class="n">3,212</td></tr>
+<tr><td>Catalog supernovae within 3 degrees of a DP1 field center (DP1: 7 fields, 2024-10-24 to 2024-12-11)</td><td class="n">11</td></tr>
+<tr><td>Matched supernovae, Fink and ALeRCE together</td><td class="n">130</td></tr>
+<tr><td>Matched in ALeRCE / matched in Fink</td><td class="n">130 / 125</td></tr>
+<tr><td>Unique alert and forced-photometry measurements / alert objects</td><td class="n">7,583 / 142</td></tr>
+<tr><td>Matched supernovae with at least one SNR &ge; 5 detection</td><td class="n">72</td></tr>
+<tr><td>Detections in [&minus;5 d, +3 d] around first light</td><td class="n">5</td></tr>
+<tr><td>Strict early detections (age &lt; 2 d and M<sub>V</sub> &gt; &minus;13)</td><td class="n">0</td></tr>
+<tr><td>Near-misses</td><td class="n">0</td></tr>
+<tr><td>Early 5-sigma upper limits</td><td class="n">0</td></tr>
+</table>
+<p class="small">Only one of the 11 supernovae near a DP1 field center, SN 2026amom, has a Rubin alert match. SN 2026amom was discovered in 2026, after DP1.</p>
+<table>
+<tr><th>SN</th><th>Band</th><th class="n">Rest-frame age (d)</th><th class="n">M<sub>V</sub></th><th>First-light method</th></tr>
+<tr><td>SN 2026akma</td><td>i</td><td class="n">&minus;2.87</td><td class="n">&minus;18.29</td><td>discovery MJD &minus; 5 d (proxy); 8.11 d before discovery</td></tr>
+<tr><td>SN 2026ivl</td><td>g</td><td class="n">2.22</td><td class="n">&minus;16.12</td><td>fireball fit</td></tr>
+<tr><td>SN 2026amom</td><td>r</td><td class="n">2.51</td><td class="n">&minus;15.83</td><td>fireball fit</td></tr>
+<tr><td>SN 2026amom</td><td>z</td><td class="n">2.52</td><td class="n">&minus;15.42</td><td>fireball fit</td></tr>
+<tr><td>SN 2026stj</td><td>i</td><td class="n">2.63</td><td class="n">&minus;18.08</td><td>discovery MJD &minus; 5 d (proxy)</td></tr>
+</table>
+<div class="cap">The 5 Rubin detections in the window [&minus;5 d, +3 d] around first light. All are brighter than M<sub>V</sub> = &minus;13.</div>
+<p class="small">Public broker forced photometry almost never includes epochs before the first detection. This is why the check found no early upper limits.</p>
+<p class="small">Most first-light times are proxies. For 121 of the 130 matched supernovae, t<sub>fl</sub> is the discovery MJD minus 5 days.</p>
+<p class="small">Files: <code>ground/kepler_k2/</code> and <code>ground/rubin/</code> in the repository.</p>
 </div>
 
 </body></html>
